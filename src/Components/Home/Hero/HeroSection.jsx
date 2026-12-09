@@ -9,7 +9,7 @@ const HeroSection = ({ onSignInClick, onCreateAccountClick }) => {
       <img
         src={bgImg}
         alt="Global network background"
-        className="pointer-events-none select-none hidden dark:block absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-opacity duration-300"
+        className="pointer-events-none select-none hidden dark:block absolute inset-0 w-full h-full object-cover object-center opacity-100 transition-opacity duration-300"
       />
 
       <div className="pointer-events-none hidden dark:block absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-black/25 transition-colors duration-300" />

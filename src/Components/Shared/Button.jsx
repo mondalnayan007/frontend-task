@@ -8,7 +8,7 @@ const Button = ({
   className = '',
   type = 'button',
 }) => {
-  // Subtle grain texture
+  
   const noisePattern = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E")`;
 
   const buttonStyles = `
@@ -35,20 +35,19 @@ const Button = ({
 
   const innerContent = (
     <>
-      {/* Grain Overlay */}
+     
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 mix-blend-overlay opacity-75"
         style={{ backgroundImage: noisePattern }}
       />
 
-      {/* Hover Shimmer Animation */}
+      
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/30 to-transparent"
       />
 
-      {/* Icon with subtle tilt on hover */}
       <Lock className="relative z-10 w-[18px] h-[18px] stroke-[2.2] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
 
       {/* Button Text */}

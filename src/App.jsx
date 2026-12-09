@@ -1,3 +1,4 @@
+import GrowthStatsSection from "./Components/Home/GrowSection/GrowthStatsSection";
 import HeroSection from "./Components/Home/Hero/HeroSection";
 import Navbar from "./Components/Home/Navbar/Navbar";
 
@@ -8,6 +9,7 @@ function App() {
       <Navbar />
      
      <HeroSection></HeroSection>
+     <GrowthStatsSection></GrowthStatsSection>
       
     </div>
   );
