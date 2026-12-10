@@ -5,7 +5,7 @@ import fbIcon from '../../../assets/facebook.png';
 import igIcon from '../../../assets/instagram.png';
 import ytIcon from '../../../assets/youtube.png';
 import liIcon from '../../../assets/linkedin.png';
-import xIcon from '../../../assets/x.png';
+import xIcon from '../../../assets/X.png';
 import ttIcon from '../../../assets/tiktok.png';
 import tgIcon from '../../../assets/telegram.png';
 import spIcon from '../../../assets/spotify.png';
