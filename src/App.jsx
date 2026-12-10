@@ -7,6 +7,7 @@ import Navbar from "./Components/Home/Navbar/Navbar";
 import PaymentMethodsSection from "./Components/Home/PaymentMethodsSection/PaymentMethodsSection";
 import ServicesShowcase from "./Components/Home/ServiceShowcase/ServiceShowCase";
 import StorySection from "./Components/Home/StorySection/StorySection";
+import WhoCanBenefitSection from "./Components/Home/WhoCanBenefitSection/WhoCanBenefitSection";
 
 
 
@@ -23,6 +24,7 @@ function App() {
      <KeyFeaturesSection></KeyFeaturesSection>
      <StorySection></StorySection>
      <AdvantagesSection></AdvantagesSection>
+     <WhoCanBenefitSection></WhoCanBenefitSection>
       
     </div>
   );
