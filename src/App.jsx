@@ -1,3 +1,4 @@
+import AdvantagesSection from "./Components/Home/AdvantagesSection/AdvantagesSection";
 import GrowthStatsSection from "./Components/Home/GrowSection/GrowthStatsSection";
 import HeroSection from "./Components/Home/Hero/HeroSection";
 import HowItWorksSection from "./Components/Home/HowItWorksSection/HowItWorksSection";
@@ -21,6 +22,7 @@ function App() {
      <PaymentMethodsSection></PaymentMethodsSection>
      <KeyFeaturesSection></KeyFeaturesSection>
      <StorySection></StorySection>
+     <AdvantagesSection></AdvantagesSection>
       
     </div>
   );
