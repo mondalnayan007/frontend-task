@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Lock } from 'lucide-react';
 import bitcoinGraphic from '../../../assets/bitcoin.png';
+import storyBg from '../../../assets/story-bg.png';
 
 const noiseSvg = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E")`;
 
@@ -74,13 +75,16 @@ const StorySection = ({
       data-theme={isDark ? 'dark' : 'light'}
       className="relative w-full bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white py-16 sm:py-20 lg:py-28 overflow-hidden transition-colors duration-300"
     >
-      <div
+      <img
+        src={storyBg}
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none hidden dark:block absolute -top-24 right-[12%] w-[460px] h-[520px] -rotate-24 bg-gradient-to-b from-[#ff7a1a]/14 via-[#ff6a00]/5 to-transparent blur-3xl"
+        className="pointer-events-none select-none hidden dark:block absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-opacity duration-300"
       />
+
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden dark:block absolute -top-16 right-[28%] w-[260px] h-[440px] -rotate-24 bg-gradient-to-b from-[#ff8838]/10 via-transparent to-transparent blur-2xl"
+        className="pointer-events-none dark:hidden absolute inset-0 bg-gradient-to-tr from-zinc-50 via-orange-50/40 to-amber-100/45 transition-opacity duration-300"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -135,23 +139,6 @@ const StorySection = ({
 
           <div className="lg:col-span-6 flex justify-center lg:justify-end items-center">
             <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[490px] flex items-center justify-center">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-4 rounded-full bg-[#ff6a00]/12 dark:bg-[#ff6a00]/16 blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-8 opacity-20 dark:opacity-25"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(to right, rgba(248,136,65,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(248,136,65,0.22) 1px, transparent 1px)',
-                  backgroundSize: '26px 26px',
-                  maskImage:
-                    'radial-gradient(circle at center, black 42%, transparent 74%)',
-                  WebkitMaskImage:
-                    'radial-gradient(circle at center, black 42%, transparent 74%)',
-                }}
-              />
               <img
                 src={bitcoinGraphic}
                 alt="Inforisen crypto and global payments"
