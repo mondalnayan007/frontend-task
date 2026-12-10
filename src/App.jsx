@@ -2,6 +2,7 @@ import GrowthStatsSection from "./Components/Home/GrowSection/GrowthStatsSection
 import HeroSection from "./Components/Home/Hero/HeroSection";
 import HowItWorksSection from "./Components/Home/HowItWorksSection/HowItWorksSection";
 import Navbar from "./Components/Home/Navbar/Navbar";
+import PaymentMethodsSection from "./Components/Home/PaymentMethodsSection/PaymentMethodsSection";
 import ServicesShowcase from "./Components/Home/ServiceShowcase/ServiceShowCase";
 
 
@@ -15,6 +16,7 @@ function App() {
      <GrowthStatsSection></GrowthStatsSection>
      <ServicesShowcase></ServicesShowcase>
      <HowItWorksSection></HowItWorksSection>
+     <PaymentMethodsSection></PaymentMethodsSection>
       
     </div>
   );
