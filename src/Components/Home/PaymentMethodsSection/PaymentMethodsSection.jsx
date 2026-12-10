@@ -4,90 +4,107 @@ import { ArrowUpRight } from 'lucide-react';
 const PAYMENT_ORBITS = [
   {
     id: 'outer-orbit',
-    rx: 460,
-    ry: 132,
-    duration: 42,
+    rx: 465,
+    ry: 138,
+    duration: 44,
     direction: 'normal',
     nodes: [
       {
         id: 'visa',
         name: 'Visa',
-        angleDeg: 162,
+        category: 'International Card',
+        processing: 'Instant • 0% Extra Fee',
+        minDeposit: '$5.00',
         logo: 'https://1000logos.net/wp-content/uploads/2017/06/VISA-Logo-2006.png',
       },
       {
         id: 'unionpay',
         name: 'UnionPay',
-        angleDeg: 90,
+        category: 'Global Card Network',
+        processing: 'Instant • Verified',
+        minDeposit: '$5.00',
         logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtD7rYCSp60hbcykSAIzqkbd5ADCG_bbX61jEXZiIp1w&s=10',
       },
       {
         id: 'upay',
         name: 'Upay',
-        angleDeg: 18,
+        category: 'BD Mobile Banking',
+        processing: 'Auto Instant Deposit',
+        minDeposit: '$1.00',
         logo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Upay_logo.svg/1920px-Upay_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail',
       },
     ],
-    dotsAngleDeg: [126, 54],
+    dotsAngleDeg: [60, 180, 300],
   },
   {
     id: 'middle-orbit',
     rx: 345,
-    ry: 98,
-    duration: 30,
+    ry: 102,
+    duration: 32,
     direction: 'reverse',
     nodes: [
       {
         id: 'bkash',
         name: 'bKash',
-        angleDeg: 152,
+        category: 'BD Mobile Banking',
+        processing: 'Auto Instant • 24/7',
+        minDeposit: '$1.00',
         logo: 'https://1000logos.net/wp-content/uploads/2021/02/Bkash-logo-500x333.png',
       },
       {
         id: 'nagad',
         name: 'Nagad',
-        angleDeg: 28,
+        category: 'BD Mobile Banking',
+        processing: 'Auto Instant • 24/7',
+        minDeposit: '$1.00',
         logo: 'https://static.vecteezy.com/system/resources/previews/068/764/276/non_2x/nagan-logo-mobile-banking-app-icon-transparent-background-free-png.png',
       },
     ],
-    dotsAngleDeg: [90],
+    dotsAngleDeg: [90, 270],
   },
   {
     id: 'inner-orbit',
-    rx: 235,
-    ry: 66,
-    duration: 22,
+    rx: 225,
+    ry: 68,
+    duration: 24,
     direction: 'normal',
     nodes: [
       {
         id: 'amex',
         name: 'American Express',
-        angleDeg: 160,
+        category: 'International Card',
+        processing: 'Instant • EPS Verified',
+        minDeposit: '$5.00',
         logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVO2LO5Eo-bpfsJ96os9ho9XKU59FCHwthhOjwM47ozA&s=10',
       },
       {
         id: 'mastercard',
         name: 'Mastercard',
-        angleDeg: 20,
+        category: 'International Card',
+        processing: 'Instant • 3D Secure',
+        minDeposit: '$5.00',
         logo: 'https://1000logos.net/wp-content/uploads/2024/07/Mastercard-credit-card-Logo-500x281.png',
       },
       {
         id: 'dbbl',
-        name: 'DBBL',
-        angleDeg: 20,
+        name: 'DBBL Nexus / Rocket',
+        category: 'Local Bank & MFS',
+        processing: 'Auto Instant • 24/7',
+        minDeposit: '$1.00',
         logo: 'https://i.pinimg.com/474x/4c/45/0a/4c450ade83f30dc448a93f6748a8e41f.jpg',
       },
     ],
-    dotsAngleDeg: [115, 65],
+    dotsAngleDeg: [60, 180, 300],
   },
 ];
 
 const CENTER_GATEWAY_NODE = {
-  id: 'eps-paystation',
-  name: 'Payment Gateway',
+  id: 'inforisen-hub',
+  name: 'Inforisen Gateway Hub',
+  subtitle: 'Pay Station & EPS Verified',
   x: 500,
-  y: 232,
-  logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/No_image_available.svg/120px-No_image_available.svg.png',
+  y: 235,
+  logo: 'https://inforisen.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.14facbee.png&w=256&q=75',
 };
 
 const noiseSvg = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E")`;
@@ -109,10 +126,14 @@ const SparkleHeaderMark = () => {
   );
 };
 
-const SolarPaymentSystem = ({ orbits, centerGateway }) => {
+const SolarPaymentSystem = ({ orbits, centerGateway, isDark }) => {
   const cx = 500;
   const cy = 235;
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [hoveredNodeId, setHoveredNodeId] = useState(null);
+  const [pinnedNodeId, setPinnedNodeId] = useState(null);
+
+  const activeNodeId = hoveredNodeId || pinnedNodeId;
 
   useEffect(() => {
     let rafId;
@@ -121,13 +142,15 @@ const SolarPaymentSystem = ({ orbits, centerGateway }) => {
     const tick = (now) => {
       const dt = (now - lastTime) / 1000;
       lastTime = now;
-      setElapsedSec((prev) => prev + dt);
+      if (!hoveredNodeId) {
+        setElapsedSec((prev) => prev + dt);
+      }
       rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, []);
+  }, [hoveredNodeId]);
 
   const getPosition = (rx, ry, baseAngleDeg, duration, direction) => {
     const dirSign = direction === 'reverse' ? -1 : 1;
@@ -140,85 +163,228 @@ const SolarPaymentSystem = ({ orbits, centerGateway }) => {
     };
   };
 
+  const computedNodes = [];
+  orbits.forEach((orbit) => {
+    const count = orbit.nodes.length;
+    orbit.nodes.forEach((node, idx) => {
+      const autoAngle =
+        typeof node.angleDeg === 'number' &&
+        orbit.nodes.filter((n) => n.angleDeg === node.angleDeg).length === 1
+          ? node.angleDeg
+          : (360 / count) * idx + 20;
+
+      const pos = getPosition(
+        orbit.rx,
+        orbit.ry,
+        autoAngle,
+        orbit.duration,
+        orbit.direction
+      );
+
+      computedNodes.push({
+        ...node,
+        orbitId: orbit.id,
+        x: pos.x,
+        y: pos.y,
+      });
+    });
+  });
+
+  const activeNode =
+    computedNodes.find((item) => item.id === activeNodeId) || null;
+
+  const buildBeamPath = (fromX, fromY, toX, toY) => {
+    const midX = (fromX + toX) / 2;
+    const midY = (fromY + toY) / 2 - 36;
+    return `M ${fromX} ${fromY} Q ${midX} ${midY} ${toX} ${toY}`;
+  };
+
   return (
-    <div className="relative w-full max-w-[1060px] mx-auto mt-4 sm:mt-6 select-none">
+    <div
+      className="relative w-full max-w-[1080px] mx-auto mt-6 sm:mt-8 select-none"
+      onClick={() => setPinnedNodeId(null)}
+    >
+      <style>{`
+        @keyframes energyFlow {
+          to {
+            stroke-dashoffset: -36;
+          }
+        }
+        @keyframes hubPulse {
+          0%, 100% {
+            transform: scale(1);
+            opacity: 0.65;
+          }
+          50% {
+            transform: scale(1.18);
+            opacity: 0.18;
+          }
+        }
+        .animate-energy-beam {
+          animation: energyFlow 0.9s linear infinite;
+        }
+        .animate-hub-pulse {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: hubPulse 2.6s ease-in-out infinite;
+        }
+      `}</style>
+
+      {activeNode && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            left: `${Math.min(Math.max((activeNode.x / 1000) * 100, 18), 82)}%`,
+            top: `${Math.max((activeNode.y / 430) * 100 - 16, 2)}%`,
+          }}
+          className="absolute z-30 -translate-x-1/2 -translate-y-full pointer-events-auto transition-all duration-150"
+        >
+          <div className="geist min-w-[205px] sm:min-w-[230px] rounded-xl px-3.5 py-2.5 bg-white/95 dark:bg-[#12100e]/95 backdrop-blur-md border border-orange-500/45 shadow-[0_14px_34px_rgba(245,102,20,0.28)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.85)] text-left">
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <span className="text-xs sm:text-[13px] font-semibold text-zinc-900 dark:text-white">
+                {activeNode.name}
+              </span>
+              <span className="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Connected
+              </span>
+            </div>
+            <p className="text-[11px] text-zinc-600 dark:text-zinc-300">
+              {activeNode.category}
+            </p>
+            <div className="mt-1.5 pt-1.5 border-t border-zinc-200/80 dark:border-white/10 flex items-center justify-between text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400">
+              <span>{activeNode.processing}</span>
+              <span className="font-semibold text-[#e05204] dark:text-[#F88841]">
+                Min {activeNode.minDeposit}
+              </span>
+            </div>
+          </div>
+          <div className="w-2.5 h-2.5 rotate-45 mx-auto -mt-1.5 bg-white dark:bg-[#12100e] border-r border-b border-orange-500/45" />
+        </div>
+      )}
+
       <svg
-        viewBox="0 0 1000 410"
+        viewBox="0 0 1000 430"
         className="w-full h-auto overflow-visible"
         role="img"
         aria-label="Animated payment methods solar system"
       >
         <defs>
-          <radialGradient id="solarCoreGlowDark" cx="50%" cy="48%" r="48%">
-            <stop offset="0%" stopColor="#F88841" stopOpacity="0.28" />
-            <stop offset="52%" stopColor="#E05204" stopOpacity="0.09" />
+          <radialGradient id="solarCoreGlowDark" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#F88841" stopOpacity="0.34" />
+            <stop offset="55%" stopColor="#E05204" stopOpacity="0.11" />
             <stop offset="100%" stopColor="#050505" stopOpacity="0" />
           </radialGradient>
 
-          <radialGradient id="solarCoreGlowLight" cx="50%" cy="48%" r="48%">
-            <stop offset="0%" stopColor="#F88841" stopOpacity="0.22" />
-            <stop offset="60%" stopColor="#FF7A1A" stopOpacity="0.07" />
-            <stop offset="100%" stopColor="#FAFAFA" stopOpacity="0" />
+          <radialGradient id="solarCoreGlowLight" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FF7A1A" stopOpacity="0.32" />
+            <stop offset="55%" stopColor="#F88841" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#F4F4F5" stopOpacity="0" />
           </radialGradient>
 
           <radialGradient id="orbitDiscDark" cx="50%" cy="50%" r="55%">
-            <stop offset="0%" stopColor="#1E140D" stopOpacity="0.82" />
-            <stop offset="70%" stopColor="#120C08" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#080605" stopOpacity="0.12" />
+            <stop offset="0%" stopColor="#26180E" stopOpacity="0.86" />
+            <stop offset="72%" stopColor="#140D09" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#090706" stopOpacity="0.2" />
           </radialGradient>
 
           <radialGradient id="orbitDiscLight" cx="50%" cy="50%" r="55%">
-            <stop offset="0%" stopColor="#FFF3E8" stopOpacity="0.92" />
-            <stop offset="75%" stopColor="#FFEDD9" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.1" />
+            <stop offset="0%" stopColor="#FFE8D4" stopOpacity="0.88" />
+            <stop offset="68%" stopColor="#FFD8B8" stopOpacity="0.58" />
+            <stop offset="100%" stopColor="#FFEFE2" stopOpacity="0.28" />
           </radialGradient>
 
-          <filter id="nodeWhiteGlow" x="-45%" y="-45%" width="190%" height="190%">
-            <feGaussianBlur stdDeviation="7" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
+          <linearGradient id="beamGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FF7A1A" />
+            <stop offset="50%" stopColor="#FFD2A6" />
+            <stop offset="100%" stopColor="#E05204" />
+          </linearGradient>
+
+          <filter id="nodeShadowDark" x="-45%" y="-45%" width="190%" height="190%">
+            <feDropShadow
+              dx="0"
+              dy="0"
+              stdDeviation="7"
+              floodColor="#FFFFFF"
+              floodOpacity="0.55"
+            />
           </filter>
 
-          <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
-            <feGaussianBlur stdDeviation="2.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
+          <filter id="nodeShadowLight" x="-45%" y="-45%" width="190%" height="190%">
+            <feDropShadow
+              dx="0"
+              dy="6"
+              stdDeviation="8"
+              floodColor="#E05204"
+              floodOpacity="0.26"
+            />
           </filter>
+
+          <filter id="activeNodeHalo" x="-60%" y="-60%" width="220%" height="220%">
+            <feDropShadow
+              dx="0"
+              dy="0"
+              stdDeviation="11"
+              floodColor="#FF6A00"
+              floodOpacity="0.85"
+            />
+          </filter>
+
+          <clipPath id="nodeLogoClip">
+            <circle cx="0" cy="0" r="31" />
+          </clipPath>
+
+          <clipPath id="centerLogoClip">
+            <circle cx="0" cy="0" r="36" />
+          </clipPath>
         </defs>
 
         <ellipse
           cx={cx}
           cy={cy}
-          rx="475"
-          ry="150"
-          className="fill-[url(#solarCoreGlowLight)] dark:fill-[url(#solarCoreGlowDark)] transition-colors duration-300"
+          rx="490"
+          ry="158"
+          fill={isDark ? 'url(#solarCoreGlowDark)' : 'url(#solarCoreGlowLight)'}
         />
 
-        {[...orbits].reverse().map((orbit) => (
-          <g key={orbit.id}>
-            <ellipse
-              cx={cx}
-              cy={cy}
-              rx={orbit.rx}
-              ry={orbit.ry}
-              className="fill-[url(#orbitDiscLight)] dark:fill-[url(#orbitDiscDark)] transition-colors duration-300"
-            />
-            <ellipse
-              cx={cx}
-              cy={cy}
-              rx={orbit.rx}
-              ry={orbit.ry}
-              fill="none"
-              stroke="#F88841"
-              strokeOpacity="0.28"
-              strokeWidth="1.2"
-            />
-          </g>
-        ))}
+        {[...orbits].reverse().map((orbit) => {
+          const isOrbitHighlighted = activeNode?.orbitId === orbit.id;
+
+          return (
+            <g key={orbit.id}>
+              <ellipse
+                cx={cx}
+                cy={cy}
+                rx={orbit.rx}
+                ry={orbit.ry}
+                fill={isDark ? 'url(#orbitDiscDark)' : 'url(#orbitDiscLight)'}
+              />
+              <ellipse
+                cx={cx}
+                cy={cy}
+                rx={orbit.rx}
+                ry={orbit.ry}
+                fill="none"
+                stroke={isDark ? '#F88841' : '#E05204'}
+                strokeOpacity={
+                  isOrbitHighlighted ? (isDark ? 0.85 : 0.9) : isDark ? 0.34 : 0.52
+                }
+                strokeWidth={isOrbitHighlighted ? '2' : '1.4'}
+              />
+              <ellipse
+                cx={cx}
+                cy={cy}
+                rx={orbit.rx}
+                ry={orbit.ry}
+                fill="none"
+                stroke={isDark ? '#FFD8BE' : '#FF7A1A'}
+                strokeOpacity={isDark ? 0.25 : 0.45}
+                strokeWidth="1"
+                strokeDasharray="4 10"
+              />
+            </g>
+          );
+        })}
 
         {orbits.map((orbit) =>
           (orbit.dotsAngleDeg || []).map((dotDeg, idx) => {
@@ -230,89 +396,158 @@ const SolarPaymentSystem = ({ orbits, centerGateway }) => {
               orbit.direction
             );
             return (
-              <circle
-                key={`${orbit.id}-dot-${idx}`}
-                cx={pt.x}
-                cy={pt.y}
-                r="4.2"
-                fill="#FFFFFF"
-                filter="url(#dotGlow)"
-              />
-            );
-          })
-        )}
-
-        <g transform={`translate(${centerGateway.x}, ${centerGateway.y})`}>
-          <circle
-            cx="0"
-            cy="0"
-            r="34"
-            fill="#FFFFFF"
-            filter="url(#nodeWhiteGlow)"
-          />
-          <circle
-            cx="0"
-            cy="0"
-            r="32"
-            fill="#FFFFFF"
-            stroke="#F88841"
-            strokeOpacity="0.35"
-            strokeWidth="1.2"
-          />
-          <image
-            href={centerGateway.logo}
-            x="-21"
-            y="-14"
-            width="42"
-            height="28"
-            preserveAspectRatio="xMidYMid meet"
-          />
-        </g>
-
-        {orbits.map((orbit) =>
-          orbit.nodes.map((node) => {
-            const pt = getPosition(
-              orbit.rx,
-              orbit.ry,
-              node.angleDeg,
-              orbit.duration,
-              orbit.direction
-            );
-
-            return (
-              <g
-                key={node.id}
-                transform={`translate(${pt.x}, ${pt.y})`}
-                className="transition-opacity duration-200 hover:opacity-95"
-              >
+              <g key={`${orbit.id}-dot-${idx}`}>
                 <circle
-                  cx="0"
-                  cy="0"
-                  r="33"
-                  fill="#FFFFFF"
-                  filter="url(#nodeWhiteGlow)"
+                  cx={pt.x}
+                  cy={pt.y}
+                  r="6"
+                  fill={isDark ? '#F88841' : '#E05204'}
+                  opacity="0.28"
                 />
                 <circle
-                  cx="0"
-                  cy="0"
-                  r="31"
-                  fill="#FFFFFF"
-                  stroke="#F88841"
-                  strokeOpacity="0.3"
-                  strokeWidth="1"
-                />
-                <image
-                  href={node.logo}
-                  x="-20"
-                  y="-14"
-                  width="40"
-                  height="28"
-                  preserveAspectRatio="xMidYMid meet"
+                  cx={pt.x}
+                  cy={pt.y}
+                  r="3.6"
+                  fill={isDark ? '#FFFFFF' : '#E05204'}
                 />
               </g>
             );
           })
         )}
+
+        {activeNode && (
+          <g className="pointer-events-none">
+            <path
+              d={buildBeamPath(
+                activeNode.x,
+                activeNode.y,
+                centerGateway.x,
+                centerGateway.y
+              )}
+              fill="none"
+              stroke="#FF6A00"
+              strokeOpacity="0.28"
+              strokeWidth="7"
+              strokeLinecap="round"
+            />
+            <path
+              d={buildBeamPath(
+                activeNode.x,
+                activeNode.y,
+                centerGateway.x,
+                centerGateway.y
+              )}
+              fill="none"
+              stroke="url(#beamGradient)"
+              strokeWidth="2.6"
+              strokeDasharray="8 10"
+              strokeLinecap="round"
+              className="animate-energy-beam"
+            />
+            <circle
+              cx={activeNode.x}
+              cy={activeNode.y}
+              r="45"
+              fill="none"
+              stroke="#FF7A1A"
+              strokeWidth="1.8"
+              strokeDasharray="5 5"
+              opacity="0.85"
+            />
+          </g>
+        )}
+
+        <g
+          transform={`translate(${centerGateway.x}, ${centerGateway.y})`}
+          className="cursor-pointer"
+        >
+          <circle
+            cx="0"
+            cy="0"
+            r="48"
+            fill="none"
+            stroke="#FF7A1A"
+            strokeWidth="1.8"
+            className="animate-hub-pulse"
+          />
+          <circle
+            cx="0"
+            cy="0"
+            r="41"
+            fill={isDark ? '#0F0D0C' : '#FFFFFF'}
+            stroke="#FF7A1A"
+            strokeWidth={activeNode ? '2.5' : '1.8'}
+            filter={
+              activeNode
+                ? 'url(#activeNodeHalo)'
+                : isDark
+                  ? 'url(#nodeShadowDark)'
+                  : 'url(#nodeShadowLight)'
+            }
+          />
+          <g clipPath="url(#centerLogoClip)">
+            <image
+              href={centerGateway.logo}
+              x="-29"
+              y="-29"
+              width="58"
+              height="58"
+              preserveAspectRatio="xMidYMid meet"
+            />
+          </g>
+        </g>
+
+        {computedNodes.map((node) => {
+          const isSelected = node.id === activeNodeId;
+
+          return (
+            <g
+              key={node.id}
+              transform={`translate(${node.x}, ${node.y}) scale(${
+                isSelected ? 1.12 : 1
+              })`}
+              onMouseEnter={() => setHoveredNodeId(node.id)}
+              onMouseLeave={() => setHoveredNodeId(null)}
+              onClick={(e) => {
+                e.stopPropagation();
+                setPinnedNodeId((prev) => (prev === node.id ? null : node.id));
+              }}
+              className="cursor-pointer transition-transform duration-200"
+            >
+              <circle
+                cx="0"
+                cy="0"
+                r="38"
+                fill="#FFFFFF"
+                stroke={
+                  isSelected
+                    ? '#FF6A00'
+                    : isDark
+                      ? 'rgba(248,136,65,0.45)'
+                      : 'rgba(224,82,4,0.45)'
+                }
+                strokeWidth={isSelected ? '2.5' : '1.5'}
+                filter={
+                  isSelected
+                    ? 'url(#activeNodeHalo)'
+                    : isDark
+                      ? 'url(#nodeShadowDark)'
+                      : 'url(#nodeShadowLight)'
+                }
+              />
+              <g clipPath="url(#nodeLogoClip)">
+                <image
+                  href={node.logo}
+                  x="-28"
+                  y="-22"
+                  width="56"
+                  height="44"
+                  preserveAspectRatio="xMidYMid meet"
+                />
+              </g>
+            </g>
+          );
+        })}
       </svg>
     </div>
   );
@@ -422,6 +657,7 @@ const PaymentMethodsSection = ({
         <SolarPaymentSystem
           orbits={orbits}
           centerGateway={centerGateway}
+          isDark={isDark}
         />
       </div>
     </section>
