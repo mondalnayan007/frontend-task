@@ -223,7 +223,7 @@ const SparkleBadgeMark = () => {
   );
 };
 
-const ServicesShowcase = ({
+const ServicesShowCase = ({
   platforms = PLATFORMS,
   onSelectPlatform,
   onViewMoreClick,
@@ -376,4 +376,4 @@ const ServicesShowcase = ({
   );
 };
 
-export default ServicesShowcase;
+export default ServicesShowCase;

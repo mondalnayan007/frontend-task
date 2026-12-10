@@ -6,7 +6,7 @@ import HowItWorksSection from "./Components/Home/HowItWorksSection/HowItWorksSec
 import KeyFeaturesSection from "./Components/Home/KeyFeaturesSection/KeyFeaturesSection";
 import Navbar from "./Components/Home/Navbar/Navbar";
 import PaymentMethodsSection from "./Components/Home/PaymentMethodsSection/PaymentMethodsSection";
-import ServicesShowcase from "./Components/Home/ServiceShowcase/ServiceShowCase";
+import ServicesShowCase from "./Components/Home/ServiceShowcase/ServiceShowCase";
 import StorySection from "./Components/Home/StorySection/StorySection";
 import WhoCanBenefitSection from "./Components/Home/WhoCanBenefitSection/WhoCanBenefitSection";
 
@@ -19,7 +19,7 @@ function App() {
      
      <HeroSection></HeroSection>
      <GrowthStatsSection></GrowthStatsSection>
-     <ServicesShowcase></ServicesShowcase>
+     <ServicesShowCase></ServicesShowCase>
      <HowItWorksSection></HowItWorksSection>
      <PaymentMethodsSection></PaymentMethodsSection>
      <KeyFeaturesSection></KeyFeaturesSection>
