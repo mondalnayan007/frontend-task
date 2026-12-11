@@ -9,6 +9,7 @@ import PaymentMethodsSection from "./Components/Home/PaymentMethodsSection/Payme
 import ServicesShowCase from "./Components/Home/ServicesShowCase/ServicesShowCase";
 import StorySection from "./Components/Home/StorySection/StorySection";
 import WhoCanBenefitSection from "./Components/Home/WhoCanBenefitSection/WhoCanBenefitSection";
+import WhyChooseUsSection from "./Components/Home/WhyChooseUsSection/WhyChooseUsSection";
 
 
 
@@ -27,6 +28,7 @@ function App() {
      <AdvantagesSection></AdvantagesSection>
      <WhoCanBenefitSection></WhoCanBenefitSection>
      <AffiliateSection></AffiliateSection>
+     <WhyChooseUsSection></WhyChooseUsSection>
       
     </div>
   );
