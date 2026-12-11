@@ -111,7 +111,7 @@ const BlogSection = ({
     <section
       id="blogs"
       data-theme={isDark ? 'dark' : 'light'}
-      className="relative w-full bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white py-16 sm:py-20 lg:py-24 overflow-hidden transition-colors duration-300"
+      className="relative w-full bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white py-8 lg:py-10 overflow-hidden transition-colors duration-300"
     >
       <div
         aria-hidden="true"
@@ -150,7 +150,7 @@ const BlogSection = ({
                   className="w-full h-full object-cover select-none transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
 
-                <span className="geist absolute bottom-3 right-3 px-2.5 py-1 rounded-md text-[10px] sm:text-[11px] font-medium text-zinc-900 bg-white/95 shadow-xs backdrop-blur-xs select-none">
+                <span className="geist absolute bottom-3 right-3 px-2.5 py-1 rounded-md text-[10px] sm:text-[11px] font-medium text-[#e05204] bg-white/95 shadow-xs backdrop-blur-xs select-none">
                   {post.category}
                 </span>
               </div>

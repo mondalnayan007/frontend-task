@@ -1,6 +1,7 @@
 import AdvantagesSection from "./Components/Home/AdvantagesSection/AdvantagesSection";
 import AffiliateSection from "./Components/Home/AffiliateSection/AffiliateSection";
 import BestSmmProvider from "./Components/Home/BestSmmProvider/BestSmmProvider";
+import BlogSection from "./Components/Home/BlogSection/BlogSection";
 import FaqSection from "./Components/Home/FaqSection/FaqSection";
 import GrowthStatsSection from "./Components/Home/GrowSection/GrowthStatsSection";
 import HeroSection from "./Components/Home/Hero/HeroSection";
@@ -35,6 +36,7 @@ function App() {
      <TestimonialSection></TestimonialSection>
      <BestSmmProvider></BestSmmProvider>
      <FaqSection></FaqSection>
+     <BlogSection></BlogSection>
       
     </div>
   );
