@@ -8,6 +8,7 @@ import Navbar from "./Components/Home/Navbar/Navbar";
 import PaymentMethodsSection from "./Components/Home/PaymentMethodsSection/PaymentMethodsSection";
 import ServicesShowCase from "./Components/Home/ServicesShowCase/ServicesShowCase";
 import StorySection from "./Components/Home/StorySection/StorySection";
+import TestimonialSection from "./Components/Home/TestimonialSection/TestimonialSection";
 import WhoCanBenefitSection from "./Components/Home/WhoCanBenefitSection/WhoCanBenefitSection";
 import WhyChooseUsSection from "./Components/Home/WhyChooseUsSection/WhyChooseUsSection";
 
@@ -29,6 +30,7 @@ function App() {
      <WhoCanBenefitSection></WhoCanBenefitSection>
      <AffiliateSection></AffiliateSection>
      <WhyChooseUsSection></WhyChooseUsSection>
+     <TestimonialSection></TestimonialSection>
       
     </div>
   );

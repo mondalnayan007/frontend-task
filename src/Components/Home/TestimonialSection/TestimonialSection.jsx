@@ -81,26 +81,35 @@ const SparkleHeaderMark = () => {
   );
 };
 
-const TestimonialCard = ({ item, isCenterFocused, isDark }) => {
+const TestimonialCard = ({ item, visualState, cardWidth, isDark, onSelect }) => {
+  const isCenter = visualState === 'center';
+  const isOuter = visualState === 'outer';
+
   return (
     <div
-      className={`group flex flex-col items-start shrink-0 w-[82vw] sm:w-[390px] md:w-[420px] lg:w-[445px] transition-all duration-300 select-none ${
-        isCenterFocused
-          ? 'opacity-100 scale-100'
-          : 'opacity-55 sm:opacity-65 scale-[0.98]'
+      onClick={onSelect}
+      style={{ width: `${cardWidth}px` }}
+      className={`group flex flex-col items-start shrink-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer select-none ${
+        isCenter
+          ? 'opacity-100 scale-100 blur-0 z-10'
+          : isOuter
+            ? 'opacity-20 scale-[0.93] blur-[1.4px]'
+            : 'opacity-40 scale-[0.96] blur-[0.7px]'
       }`}
     >
       <div className="relative w-full">
         <div
           aria-hidden="true"
-          className="pointer-events-none hidden dark:block absolute -top-2.5 left-10 right-10 h-6 rounded-full bg-[#ff6a00]/16 blur-xl"
+          className={`pointer-events-none hidden dark:block absolute -top-2.5 left-10 right-10 h-6 rounded-full bg-[#ff6a00]/16 blur-xl transition-opacity duration-700 ${
+            isCenter ? 'opacity-100' : 'opacity-0'
+          }`}
         />
 
         <div
-          className={`relative rounded-2xl p-[1.2px] transition-all duration-300 ${
-            isCenterFocused
+          className={`relative rounded-2xl p-[1.2px] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isCenter
               ? 'bg-gradient-to-b from-[#F88841]/85 via-orange-500/35 to-zinc-300/70 dark:to-white/10 shadow-[0_18px_45px_rgba(0,0,0,0.08)] dark:shadow-[0_22px_55px_rgba(0,0,0,0.85)]'
-              : 'bg-gradient-to-b from-orange-500/30 via-zinc-200 to-zinc-200 dark:from-white/15 dark:via-white/5 dark:to-white/5'
+              : 'bg-gradient-to-b from-orange-500/25 via-zinc-200 to-zinc-200 dark:from-white/15 dark:via-white/5 dark:to-white/5'
           }`}
         >
           <div className="relative rounded-2xl bg-white/95 dark:bg-[#080706]/95 px-6 sm:px-7 py-6 sm:py-7 min-h-[195px] sm:min-h-[210px] flex flex-col justify-between transition-colors duration-300">
@@ -127,8 +136,8 @@ const TestimonialCard = ({ item, isCenterFocused, isDark }) => {
 
       <div className="mt-3.5 pl-4 sm:pl-5 flex items-center gap-3 text-left">
         <div
-          className={`w-10 h-10 rounded-full p-[1.5px] shrink-0 transition-all duration-300 ${
-            isCenterFocused
+          className={`w-10 h-10 rounded-full p-[1.5px] shrink-0 transition-all duration-500 ${
+            isCenter
               ? 'bg-gradient-to-tr from-[#e05204] via-[#F88841] to-amber-300'
               : 'bg-zinc-300 dark:bg-zinc-700'
           }`}
@@ -142,8 +151,8 @@ const TestimonialCard = ({ item, isCenterFocused, isDark }) => {
 
         <div className="flex flex-col">
           <span
-            className={`geist text-xs sm:text-[13px] font-medium leading-tight transition-colors duration-300 ${
-              isCenterFocused
+            className={`geist text-xs sm:text-[13px] font-medium leading-tight transition-colors duration-500 ${
+              isCenter
                 ? 'text-[#e05204] dark:text-[#F88841]'
                 : isDark
                   ? 'text-[#F88841]/80'
@@ -161,17 +170,31 @@ const TestimonialCard = ({ item, isCenterFocused, isDark }) => {
   );
 };
 
-const TestimonialSection = ({ testimonials = TESTIMONIALS }) => {
-  const trackRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0.28);
+const TestimonialSection = ({
+  testimonials = TESTIMONIALS,
+  autoSlideInterval = 3800,
+}) => {
+  const viewportRef = useRef(null);
+  const count = testimonials.length;
+
+  // Infinite track: 3x copies so sliding from right to left never hits a hard edge
+  const extendedItems = [
+    ...testimonials,
+    ...testimonials,
+    ...testimonials,
+  ];
+
+  const [trackIndex, setTrackIndex] = useState(count);
+  const [isAnimating, setIsAnimating] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+  const [viewportWidth, setViewportWidth] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1280
+  );
   const [isDark, setIsDark] = useState(() =>
     typeof document !== 'undefined'
       ? document.documentElement.classList.contains('dark')
       : true
   );
-
-  const count = testimonials.length;
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -191,74 +214,95 @@ const TestimonialSection = ({ testimonials = TESTIMONIALS }) => {
     return () => observer.disconnect();
   }, []);
 
-  const updateProgressFromScroll = () => {
-    const el = trackRef.current;
-    if (!el) return;
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
 
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    if (maxScroll <= 0) {
-      setScrollProgress(0.5);
-      return;
+    const measure = () => {
+      if (viewportRef.current) {
+        setViewportWidth(viewportRef.current.offsetWidth);
+      } else {
+        setViewportWidth(window.innerWidth);
+      }
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || count <= 1) return;
+
+    const timer = setInterval(() => {
+      setIsAnimating(true);
+      setTrackIndex((prev) => prev + 1);
+    }, autoSlideInterval);
+
+    return () => clearInterval(timer);
+  }, [isPaused, count, autoSlideInterval]);
+
+  const handleTransitionEnd = () => {
+    if (count <= 1) return;
+
+    if (trackIndex >= count * 2) {
+      setIsAnimating(false);
+      setTrackIndex((prev) => prev - count);
+    } else if (trackIndex < count) {
+      setIsAnimating(false);
+      setTrackIndex((prev) => prev + count);
     }
-
-    const ratio = el.scrollLeft / maxScroll;
-    const clampedRatio = Math.min(Math.max(ratio, 0), 1);
-    setScrollProgress(clampedRatio);
-
-    const nearestIdx = Math.round(clampedRatio * Math.max(count - 1, 0));
-    setActiveIndex(nearestIdx);
   };
 
   useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
+    if (!isAnimating) {
+      const raf = requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsAnimating(true);
+        });
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [isAnimating]);
 
-    const handleScroll = () => updateProgressFromScroll();
-    el.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', updateProgressFromScroll);
+  const isMobile = viewportWidth < 768;
+  const gap = isMobile ? 16 : 26;
+  const cardWidth = isMobile
+    ? Math.min(Math.max(viewportWidth - 40, 270), 420)
+    : viewportWidth < 1024
+      ? 350
+      : 410;
+  const step = cardWidth + gap;
 
-    return () => {
-      el.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', updateProgressFromScroll);
-    };
-  }, [count]);
+  // Center 1 card on mobile, center 2 cards on tablet/desktop
+  const centerGroupWidth = isMobile ? cardWidth : cardWidth * 2 + gap;
+  const startOffset = (viewportWidth - centerGroupWidth) / 2;
+  const translateX = startOffset - trackIndex * step;
 
-  const handleSegmentSelect = (index) => {
-    const el = trackRef.current;
-    setActiveIndex(index);
+  const activeNormalized = ((trackIndex % count) + count) % count;
+  const scrollProgress = count > 1 ? activeNormalized / (count - 1) : 0;
+  const knobLeftPercent = Math.min(Math.max(scrollProgress * 100, 3), 97);
+  const segmentsCount = Math.max(count - 1, 4);
 
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    const targetRatio = count > 1 ? index / (count - 1) : 0;
-    el.scrollTo({
-      left: maxScroll * targetRatio,
-      behavior: 'smooth',
-    });
+  const slideToLogicalIndex = (targetLogical) => {
+    setIsAnimating(true);
+    setTrackIndex(count + targetLogical);
   };
 
   const handleTrackBarClick = (e) => {
-    const el = trackRef.current;
-    if (!el) return;
-
     const rect = e.currentTarget.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
     const ratio = Math.min(Math.max(clickX / rect.width, 0), 1);
-    const maxScroll = el.scrollWidth - el.clientWidth;
-
-    el.scrollTo({
-      left: maxScroll * ratio,
-      behavior: 'smooth',
-    });
+    const nextIdx = Math.round(ratio * Math.max(count - 1, 0));
+    slideToLogicalIndex(nextIdx);
   };
-
-  const segmentsCount = Math.max(count - 1, 4);
-  const knobLeftPercent = Math.min(Math.max(scrollProgress * 100, 3), 97);
 
   return (
     <section
       id="testimonials"
       data-theme={isDark ? 'dark' : 'light'}
-      className="relative w-full bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white py-16 sm:py-20 lg:py-24 overflow-hidden transition-colors duration-300"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="relative w-full bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white py-8 lg:py-10 overflow-hidden transition-colors duration-300"
     >
       <div
         aria-hidden="true"
@@ -290,32 +334,57 @@ const TestimonialSection = ({ testimonials = TESTIMONIALS }) => {
         </div>
       </div>
 
-      <div className="relative z-10 w-full">
+      {/* Physical Right-to-Left Sliding Viewport */}
+      <div ref={viewportRef} className="relative z-10 w-full overflow-hidden py-2">
         <div
-          ref={trackRef}
-          className="flex items-start gap-5 sm:gap-6 lg:gap-7 overflow-x-auto px-5 sm:px-10 lg:px-16 pb-3 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          onTransitionEnd={handleTransitionEnd}
+          style={{
+            transform: `translate3d(${translateX}px, 0, 0)`,
+            gap: `${gap}px`,
+            transition: isAnimating
+              ? 'transform 750ms cubic-bezier(0.22, 1, 0.36, 1)'
+              : 'none',
+          }}
+          className="flex items-start will-change-transform"
         >
-          {testimonials.map((item, idx) => {
-            const isCenterFocused =
-              idx === activeIndex || idx === (activeIndex + 1) % count;
+          {extendedItems.map((item, idx) => {
+            const diff = idx - trackIndex;
+            const isCenter = isMobile
+              ? diff === 0
+              : diff === 0 || diff === 1;
+            const isNearSide = isMobile
+              ? Math.abs(diff) === 1
+              : diff === -1 || diff === 2;
+
+            const visualState = isCenter
+              ? 'center'
+              : isNearSide
+                ? 'side'
+                : 'outer';
 
             return (
               <TestimonialCard
-                key={item.id}
+                key={`${item.id}-${idx}`}
                 item={item}
-                isCenterFocused={isCenterFocused}
+                visualState={visualState}
+                cardWidth={cardWidth}
                 isDark={isDark}
+                onSelect={() => {
+                  setIsAnimating(true);
+                  setTrackIndex(isMobile ? idx : idx);
+                }}
               />
             );
           })}
         </div>
       </div>
 
+      {/* Bottom Progress Indicator */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-10 mt-10 sm:mt-12">
         <div
           onClick={handleTrackBarClick}
           role="slider"
-          aria-label="Testimonial scroll progress"
+          aria-label="Testimonial slide progress"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(scrollProgress * 100)}
@@ -325,7 +394,7 @@ const TestimonialSection = ({ testimonials = TESTIMONIALS }) => {
           <div className="w-full h-[3px] rounded-full bg-zinc-200 dark:bg-zinc-800/90 overflow-hidden transition-colors duration-300">
             <div
               style={{ width: `${knobLeftPercent}%` }}
-              className="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-300 to-[#F88841] transition-all duration-150"
+              className="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-300 to-[#F88841] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
             />
           </div>
 
@@ -342,11 +411,12 @@ const TestimonialSection = ({ testimonials = TESTIMONIALS }) => {
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              handleSegmentSelect((activeIndex + 1) % count);
+              setIsAnimating(true);
+              setTrackIndex((prev) => prev + 1);
             }}
             aria-label="Next testimonial slide"
             style={{ left: `${knobLeftPercent}%` }}
-            className="absolute -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white dark:bg-[#141214] border-2 border-[#a855f7] shadow-[0_0_10px_rgba(168,85,247,0.65)] transition-transform duration-150 hover:scale-125 cursor-pointer"
+            className="absolute -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white dark:bg-[#141214] border-2 border-[#a855f7] shadow-[0_0_10px_rgba(168,85,247,0.65)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-125 cursor-pointer"
           />
         </div>
       </div>
