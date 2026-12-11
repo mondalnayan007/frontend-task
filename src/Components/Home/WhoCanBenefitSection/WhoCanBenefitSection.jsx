@@ -1,6 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Plus, Minus } from 'lucide-react';
 import benefitBgImg from '../../../assets/benifit-bg.png';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const BENEFIT_ITEMS = [
   {
@@ -66,6 +70,7 @@ const WhoCanBenefitSection = ({
   onCtaClick,
   ctaHref = '#signup',
 }) => {
+  const sectionRef = useRef(null);
   const [openId, setOpenId] = useState(defaultOpenId);
   const [isDark, setIsDark] = useState(() =>
     typeof document !== 'undefined'
@@ -89,6 +94,40 @@ const WhoCanBenefitSection = ({
     });
 
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-benefit-left]', {
+        y: 26,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-benefit-item]', {
+        y: 24,
+        opacity: 0,
+        duration: 0.68,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-benefit-list]',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   const handleToggle = (id) => {
@@ -116,6 +155,7 @@ const WhoCanBenefitSection = ({
 
   return (
     <section
+      ref={sectionRef}
       id="who-can-benefit"
       data-theme={isDark ? 'dark' : 'light'}
       className="relative w-full bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white py-16 sm:py-20 lg:py-24 overflow-hidden transition-colors duration-300"
@@ -135,13 +175,21 @@ const WhoCanBenefitSection = ({
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
           <div className="lg:col-span-5 flex flex-col items-start text-left lg:pt-2">
-            <SparkleBadgeMark />
+            <div data-benefit-left>
+              <SparkleBadgeMark />
+            </div>
 
-            <div className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300">
+            <div
+              data-benefit-left
+              className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300"
+            >
               Who can benefit
             </div>
 
-            <h2 className="geist-mono text-2xl sm:text-3xl md:text-[34px] font-medium tracking-tight leading-[1.2] mb-4 transition-colors duration-300">
+            <h2
+              data-benefit-left
+              className="geist-mono text-2xl sm:text-3xl md:text-[34px] font-medium tracking-tight leading-[1.2] mb-4 transition-colors duration-300"
+            >
               <span className="text-[#F88841]">Who Can Benefit</span>{' '}
               <span className="text-zinc-900 dark:text-white">From</span>
               <span className="block text-zinc-900 dark:text-white mt-0.5">
@@ -149,34 +197,40 @@ const WhoCanBenefitSection = ({
               </span>
             </h2>
 
-            <p className="geist text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300/85 max-w-sm mb-7 sm:mb-8 transition-colors duration-300">
+            <p
+              data-benefit-left
+              className="geist text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300/85 max-w-sm mb-7 sm:mb-8 transition-colors duration-300"
+            >
               From solo creators to large agencies, our panel serves anyone who
               needs faster, more reliable social media growth at a price that makes
               sense for their budget.
             </p>
 
-            {onCtaClick ? (
-              <button
-                type="button"
-                onClick={onCtaClick}
-                className={ctaClasses}
-              >
-                {ctaContent}
-              </button>
-            ) : (
-              <a href={ctaHref} className={ctaClasses}>
-                {ctaContent}
-              </a>
-            )}
+            <div data-benefit-left>
+              {onCtaClick ? (
+                <button
+                  type="button"
+                  onClick={onCtaClick}
+                  className={ctaClasses}
+                >
+                  {ctaContent}
+                </button>
+              ) : (
+                <a href={ctaHref} className={ctaClasses}>
+                  {ctaContent}
+                </a>
+              )}
+            </div>
           </div>
 
-          <div className="lg:col-span-7 flex flex-col gap-2.5">
+          <div data-benefit-list className="lg:col-span-7 flex flex-col gap-2.5">
             {items.map((item) => {
               const isOpen = openId === item.id;
 
               return (
                 <div
                   key={item.id}
+                  data-benefit-item
                   className={`transition-all duration-300 ${
                     isOpen
                       ? 'rounded-2xl bg-gradient-to-b from-[#ff7a24] via-[#f06210] to-[#d95306] text-white border border-[#ffd8be]/75 shadow-[0_14px_34px_rgba(245,102,20,0.35)] px-5 sm:px-6 py-4 sm:py-5 my-1'

@@ -1,9 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import chooseUsBgImg from '../../../assets/chooseUs-bg.png';
 import googleLogo from '../../../assets/google.png';
 import trustpilotLogo from '../../../assets/trustpilot.png';
 import facebookLogo from '../../../assets/facebook-15.png';
 import ratingStarsImg from '../../../assets/Star.png';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const REVIEW_CARDS = [
   {
@@ -55,6 +59,7 @@ const WhyChooseUsSection = ({
   starsImage = ratingStarsImg,
   onCardClick,
 }) => {
+  const sectionRef = useRef(null);
   const [isDark, setIsDark] = useState(() =>
     typeof document !== 'undefined'
       ? document.documentElement.classList.contains('dark')
@@ -79,8 +84,44 @@ const WhyChooseUsSection = ({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-wcu-header]', {
+        y: 26,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-wcu-card]', {
+        y: 30,
+        scale: 0.97,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-wcu-grid]',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="why-choose-us"
       data-theme={isDark ? 'dark' : 'light'}
       className="relative  bg-zinc-100 dark:bg-[#090706] text-zinc-900 dark:text-white w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16 overflow-hidden transition-colors duration-300"
@@ -104,21 +145,33 @@ const WhyChooseUsSection = ({
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <SparkleHeader />
+          <div data-wcu-header>
+            <SparkleHeader />
+          </div>
 
-          <div className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-white/85 dark:bg-[#1c1612]/90 border border-orange-500/35 dark:border-[#c87d4b]/45 shadow-2xs mb-4 transition-colors duration-300">
+          <div
+            data-wcu-header
+            className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-white/85 dark:bg-[#1c1612]/90 border border-orange-500/35 dark:border-[#c87d4b]/45 shadow-2xs mb-4 transition-colors duration-300"
+          >
             Why Choose Us
           </div>
 
-          <h2 className="geist-mono text-2xl sm:text-3xl md:text-[32px] font-medium tracking-tight text-zinc-900 dark:text-white leading-snug transition-colors duration-300">
+          <h2
+            data-wcu-header
+            className="geist-mono text-2xl sm:text-3xl md:text-[32px] font-medium tracking-tight text-zinc-900 dark:text-white leading-snug transition-colors duration-300"
+          >
             Why Users Choose Us?
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+        <div
+          data-wcu-grid
+          className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch"
+        >
           {cards.map((card) => (
             <a
               key={card.id}
+              data-wcu-card
               href={card.href}
               onClick={onCardClick ? () => onCardClick(card) : undefined}
               className="group relative flex flex-col items-center justify-center min-h-[168px] sm:min-h-[190px] md:min-h-[205px] rounded-2xl px-6 py-8 bg-white/85 dark:bg-[#191411]/55 backdrop-blur-md border border-orange-500/45 dark:border-[#c97e4a]/50 hover:border-orange-500 dark:hover:border-[#F88841] shadow-[0_14px_34px_rgba(0,0,0,0.06)] dark:shadow-[0_18px_45px_rgba(0,0,0,0.65)] transition-all duration-300 hover:-translate-y-0.5 select-none"

@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import brandSuccessImg from '../../../assets/brand-success.png';
 import fbIcon from '../../../assets/facebook.png';
@@ -14,6 +16,8 @@ import thIcon from '../../../assets/thread.png';
 import dcIcon from '../../../assets/discord.png';
 import trIcon from '../../../assets/traffic.png';
 import shIcon from '../../../assets/shopee.png';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PLATFORMS = [
   {
@@ -229,6 +233,7 @@ const ServicesShowCase = ({
   onViewMoreClick,
   viewMoreHref = '#services',
 }) => {
+  const sectionRef = useRef(null);
   const [activeId, setActiveId] = useState(platforms[0]?.id || 'facebook');
   const [isDark, setIsDark] = useState(() =>
     typeof document !== 'undefined'
@@ -254,6 +259,67 @@ const ServicesShowCase = ({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-showcase-header]', {
+        y: 26,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-platform-tab]', {
+        y: 18,
+        scale: 0.96,
+        opacity: 0,
+        duration: 0.55,
+        stagger: { amount: 0.35, from: 'start' },
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-platform-tabs]',
+          start: 'top 86%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-showcase-panel]', {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-showcase-panel]',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-showcase-footer]', {
+        y: 20,
+        opacity: 0,
+        duration: 0.68,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-showcase-footer]',
+          start: 'top 90%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const currentPlatform =
     platforms.find((item) => item.id === activeId) || platforms[0];
 
@@ -266,6 +332,7 @@ const ServicesShowCase = ({
 
   return (
     <section
+      ref={sectionRef}
       id="services"
       data-theme={isDark ? 'dark' : 'light'}
       className="relative  bg-zinc-50 dark:bg-[#060606] text-zinc-900 dark:text-white w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16 overflow-hidden transition-colors duration-300"
@@ -277,17 +344,28 @@ const ServicesShowCase = ({
 
       <div className="relative z-10 ">
         <div className="flex flex-col items-center text-center  mb-8 sm:mb-10">
-          <SparkleBadgeMark />
+          <div data-showcase-header>
+            <SparkleBadgeMark />
+          </div>
 
-          <div className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#F88841]   border border-[#F88841]  shadow-2xs mb-4 transition-colors duration-300">
+          <div
+            data-showcase-header
+            className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#F88841]   border border-[#F88841]  shadow-2xs mb-4 transition-colors duration-300"
+          >
             SMM Panel Services
           </div>
 
-          <h2 className="geist-mono text-2xl sm:text-3xl md:text-[34px] font-semibold tracking-tight text-zinc-900 dark:text-white leading-snug mb-3 transition-colors duration-300">
+          <h2
+            data-showcase-header
+            className="geist-mono text-2xl sm:text-3xl md:text-[34px] font-semibold tracking-tight text-zinc-900 dark:text-white leading-snug mb-3 transition-colors duration-300"
+          >
             Our Affordable <span className='text-[#F88841]'>SMM Panel Services</span>  for Your Brand Success
           </h2>
 
-          <p className="geist text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl transition-colors duration-300">
+          <p
+            data-showcase-header
+            className="geist text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl transition-colors duration-300"
+          >
             Our social media marketing panel services cover every major platform at
             prices starting at $0.01. Resellers, creators, and businesses use our
             panel to grow their follower base, increase engagement, and drive
@@ -295,13 +373,17 @@ const ServicesShowCase = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-5xl mx-auto mb-8 sm:mb-10">
+        <div
+          data-platform-tabs
+          className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-5xl mx-auto mb-8 sm:mb-10"
+        >
           {platforms.map((platform) => {
             const isSelected = platform.id === currentPlatform.id;
 
             return (
               <button
                 key={platform.id}
+                data-platform-tab
                 type="button"
                 onClick={() => handleTabClick(platform)}
                 aria-pressed={isSelected}
@@ -324,7 +406,10 @@ const ServicesShowCase = ({
           })}
         </div>
 
-        <div className="relative rounded-2xl bg-white dark:bg-[#0d0d0d]/95 border border-zinc-200 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.75)] px-5 sm:px-8 lg:px-12 py-7 sm:py-9 transition-colors duration-300">
+        <div
+          data-showcase-panel
+          className="relative rounded-2xl bg-white dark:bg-[#0d0d0d]/95 border border-zinc-200 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.75)] px-5 sm:px-8 lg:px-12 py-7 sm:py-9 transition-colors duration-300"
+        >
           <div
             aria-hidden="true"
             className="pointer-events-none hidden dark:block absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/35 to-transparent"
@@ -362,7 +447,7 @@ const ServicesShowCase = ({
           </div>
         </div>
 
-        <div className="mt-8 sm:mt-10 flex justify-center">
+        <div data-showcase-footer className="mt-8 sm:mt-10 flex justify-center">
           <ActionPillButton
             size="lg"
             href={viewMoreHref}

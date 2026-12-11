@@ -1,8 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import blog1Img from '../../../assets/blog-1.png';
 import blog2Img from '../../../assets/blog-2.png';
 import blog3Img from '../../../assets/blog-3.png';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const BLOG_POSTS = [
   {
@@ -64,6 +68,7 @@ const BlogSection = ({
   onViewAllClick,
   viewAllHref = '#blogs',
 }) => {
+  const sectionRef = useRef(null);
   const [isDark, setIsDark] = useState(() =>
     typeof document !== 'undefined'
       ? document.documentElement.classList.contains('dark')
@@ -88,6 +93,54 @@ const BlogSection = ({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-blog-header]', {
+        y: 26,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-blog-card]', {
+        y: 30,
+        scale: 0.97,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-blog-grid]',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-blog-cta]', {
+        y: 20,
+        opacity: 0,
+        duration: 0.68,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-blog-cta]',
+          start: 'top 90%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const viewAllClasses =
     'group relative overflow-hidden inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-lg geist text-xs sm:text-[13px] font-medium text-white bg-gradient-to-b from-[#ff8333] via-[#f56614] to-[#e05204] border border-[#ffd8be]/80 shadow-[inset_0_0_14px_rgba(255,235,220,0.85),0_8px_28px_rgba(245,102,20,0.48)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 active:scale-[0.98] cursor-pointer select-none';
 
@@ -109,6 +162,7 @@ const BlogSection = ({
 
   return (
     <section
+      ref={sectionRef}
       id="blogs"
       data-theme={isDark ? 'dark' : 'light'}
       className="relative w-full bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white py-8 lg:py-10 overflow-hidden transition-colors duration-300"
@@ -120,27 +174,42 @@ const BlogSection = ({
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <SparkleHeaderMark />
+          <div data-blog-header>
+            <SparkleHeaderMark />
+          </div>
 
-          <div className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300">
+          <div
+            data-blog-header
+            className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300"
+          >
             Our Blogs
           </div>
 
-          <h2 className="geist-mono text-2xl sm:text-3xl md:text-[32px] font-medium tracking-tight text-zinc-900 dark:text-white leading-snug mb-3 transition-colors duration-300">
+          <h2
+            data-blog-header
+            className="geist-mono text-2xl sm:text-3xl md:text-[32px] font-medium tracking-tight text-zinc-900 dark:text-white leading-snug mb-3 transition-colors duration-300"
+          >
             Recently Posted <span className="text-[#F88841]">Blog</span>
           </h2>
 
-          <p className="geist text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300/85 max-w-xl transition-colors duration-300">
+          <p
+            data-blog-header
+            className="geist text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300/85 max-w-xl transition-colors duration-300"
+          >
             This section addresses frequently asked questions to help you better
             understand our services, timelines, and how we deliver consistent,
             high-quality results.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-start">
+        <div
+          data-blog-grid
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-start"
+        >
           {posts.map((post) => (
             <article
               key={post.id}
+              data-blog-card
               className="group flex flex-col items-start text-left"
             >
               <div className="relative w-full aspect-[16/11] rounded-2xl overflow-hidden mb-4 bg-zinc-200 dark:bg-[#161312] border border-zinc-200/80 dark:border-white/[0.08] shadow-[0_12px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.65)] transition-all duration-300 group-hover:border-orange-500/50 dark:group-hover:border-[#F88841]/55">
@@ -186,7 +255,7 @@ const BlogSection = ({
           ))}
         </div>
 
-        <div className="mt-12 sm:mt-14 flex justify-center">
+        <div data-blog-cta className="mt-12 sm:mt-14 flex justify-center">
           {onViewAllClick ? (
             <button
               type="button"

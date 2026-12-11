@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import advBgImg from '../../../assets/adv-bg.png';
 import engagements from '../../../assets/high-quality-engagements.png';
@@ -10,6 +12,8 @@ import ordersStartImg from '../../../assets/order-start-in-1-minute.png';
 import supportResponseImg from '../../../assets/avg-response-under-5-minutes.png';
 import refundOpportunityImg from '../../../assets/refund-opportunity.png';
 import countrySpecificImg from '../../../assets/country-specific-services.png';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const ADVANTAGE_CARDS = [
   {
@@ -101,6 +105,7 @@ const AdvantagesSection = ({
   onBuyNowClick,
   buyNowHref = '#services',
 }) => {
+  const sectionRef = useRef(null);
   const [isDark, setIsDark] = useState(() =>
     typeof document !== 'undefined'
       ? document.documentElement.classList.contains('dark')
@@ -125,6 +130,54 @@ const AdvantagesSection = ({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-adv-header]', {
+        y: 26,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-adv-card]', {
+        y: 32,
+        scale: 0.97,
+        opacity: 0,
+        duration: 0.72,
+        stagger: { amount: 0.4, from: 'start' },
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-adv-grid]',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-adv-cta]', {
+        y: 20,
+        opacity: 0,
+        duration: 0.68,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-adv-cta]',
+          start: 'top 90%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const buyButtonClasses =
     'group relative overflow-hidden inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-lg geist text-xs sm:text-[13px] font-medium text-white bg-gradient-to-b from-[#ff8333] via-[#f56614] to-[#e05204] border border-[#ffd8be]/80 shadow-[inset_0_0_14px_rgba(255,235,220,0.85),0_8px_28px_rgba(245,102,20,0.48)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 active:scale-[0.98] cursor-pointer select-none';
 
@@ -146,6 +199,7 @@ const AdvantagesSection = ({
 
   return (
     <section
+      ref={sectionRef}
       id="advantages"
       data-theme={isDark ? 'dark' : 'light'}
       className="relative  bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16 overflow-hidden transition-colors duration-300"
@@ -164,28 +218,43 @@ const AdvantagesSection = ({
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
-          <SparkleBadge />
+          <div data-adv-header>
+            <SparkleBadge />
+          </div>
 
-          <div className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300">
+          <div
+            data-adv-header
+            className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300"
+          >
             The key Power
           </div>
 
-          <h2 className="geist-mono text-2xl sm:text-3xl md:text-[32px] font-medium tracking-tight text-zinc-900 dark:text-white leading-snug mb-3 transition-colors duration-300">
+          <h2
+            data-adv-header
+            className="geist-mono text-2xl sm:text-3xl md:text-[32px] font-medium tracking-tight text-zinc-900 dark:text-white leading-snug mb-3 transition-colors duration-300"
+          >
             Advantages of Using{' '}
             <span className="text-[#F88841]">Our Top SMM Panels Services</span>
           </h2>
 
-          <p className="geist text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300/85 max-w-xl transition-colors duration-300">
+          <p
+            data-adv-header
+            className="geist text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300/85 max-w-xl transition-colors duration-300"
+          >
             Every order you place on our premium SMM panel comes backed by quality
             delivery, competitive pricing, and support that keeps your campaigns
             running without interruption.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+        <div
+          data-adv-grid
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch"
+        >
           {advantages.map((item) => (
             <article
               key={item.id}
+              data-adv-card
               className="group relative flex flex-col items-start text-left rounded-2xl p-5 sm:p-6 bg-white/95 dark:bg-[#17120e]/95 border border-orange-500/35 dark:border-[#b97343]/45 hover:border-orange-500 dark:hover:border-[#F88841] shadow-[0_14px_34px_rgba(0,0,0,0.06)] dark:shadow-[0_18px_45px_rgba(0,0,0,0.75)] transition-all duration-300"
             >
               <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-xl mb-5 flex items-center justify-center bg-transparent border border-orange-500/35 dark:border-[#b97343]/45 overflow-hidden shrink-0">
@@ -211,7 +280,7 @@ const AdvantagesSection = ({
           ))}
         </div>
 
-        <div className="mt-10 sm:mt-12 flex justify-center">
+        <div data-adv-cta className="mt-10 sm:mt-12 flex justify-center">
           {onBuyNowClick ? (
             <button
               type="button"

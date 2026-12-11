@@ -1,7 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Lock } from 'lucide-react';
 import bitcoinGraphic from '../../../assets/bitcoin.png';
 import storyBg from '../../../assets/story-bg.png';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const noiseSvg = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E")`;
 
@@ -26,6 +30,7 @@ const StorySection = ({
   onSignUpClick,
   signUpHref = '#signup',
 }) => {
+  const sectionRef = useRef(null);
   const [isDark, setIsDark] = useState(() =>
     typeof document !== 'undefined'
       ? document.documentElement.classList.contains('dark')
@@ -50,6 +55,40 @@ const StorySection = ({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-story-text]', {
+        y: 26,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-story-visual]', {
+        x: 28,
+        scale: 0.96,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const buttonClasses =
     'group relative overflow-hidden inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg geist text-xs sm:text-[13px] font-medium text-white bg-gradient-to-b from-[#ff8333] via-[#f56614] to-[#e05204] border border-[#ffd8be]/80 shadow-[inset_0_0_14px_rgba(255,235,220,0.85),0_8px_28px_rgba(245,102,20,0.45)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 active:scale-[0.98] cursor-pointer select-none';
 
@@ -71,6 +110,7 @@ const StorySection = ({
 
   return (
     <section
+      ref={sectionRef}
       id="about"
       data-theme={isDark ? 'dark' : 'light'}
       className="relative  bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16 overflow-hidden transition-colors duration-300"
@@ -90,18 +130,29 @@ const StorySection = ({
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           <div className="lg:col-span-6 flex flex-col items-start text-left">
-            <SparkleMark />
+            <div data-story-text>
+              <SparkleMark />
+            </div>
 
-            <div className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300">
+            <div
+              data-story-text
+              className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300"
+            >
               SMM Panel Services Provider
             </div>
 
-            <h2 className="geist-mono text-2xl sm:text-3xl md:text-[34px] font-medium tracking-tight text-zinc-900 dark:text-white leading-snug mb-5 transition-colors duration-300">
+            <h2
+              data-story-text
+              className="geist-mono text-2xl sm:text-3xl md:text-[34px] font-medium tracking-tight text-zinc-900 dark:text-white leading-snug mb-5 transition-colors duration-300"
+            >
               The Story Behind{' '}
               <span className="text-[#F88841]">Inforisen</span>
             </h2>
 
-            <div className="geist space-y-4 text-xs sm:text-[13px] md:text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-300/90 max-w-lg mb-7 sm:mb-8 transition-colors duration-300">
+            <div
+              data-story-text
+              className="geist space-y-4 text-xs sm:text-[13px] md:text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-300/90 max-w-lg mb-7 sm:mb-8 transition-colors duration-300"
+            >
               <p>
                 Inforisen started in 2020 after our founder experienced overpriced
                 panels, frequent scams, slow delivery, and poor refunds firsthand.
@@ -122,22 +173,27 @@ const StorySection = ({
               </p>
             </div>
 
-            {onSignUpClick ? (
-              <button
-                type="button"
-                onClick={onSignUpClick}
-                className={buttonClasses}
-              >
-                {buttonContent}
-              </button>
-            ) : (
-              <a href={signUpHref} className={buttonClasses}>
-                {buttonContent}
-              </a>
-            )}
+            <div data-story-text>
+              {onSignUpClick ? (
+                <button
+                  type="button"
+                  onClick={onSignUpClick}
+                  className={buttonClasses}
+                >
+                  {buttonContent}
+                </button>
+              ) : (
+                <a href={signUpHref} className={buttonClasses}>
+                  {buttonContent}
+                </a>
+              )}
+            </div>
           </div>
 
-          <div className="lg:col-span-6 flex justify-center lg:justify-end items-center">
+          <div
+            data-story-visual
+            className="lg:col-span-6 flex justify-center lg:justify-end items-center"
+          >
             <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[490px] flex items-center justify-center">
               <img
                 src={bitcoinGraphic}

@@ -1,8 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import apiIntegrationImg from '../../../assets/api-integration-smm-panel.png';
 import massOrderImg from '../../../assets/massorder-smm-panel.png';
 import refundOpportunityImg from '../../../assets/refund-opportunity.png';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const FEATURE_CARDS = [
   {
@@ -71,6 +75,7 @@ const KeyFeaturesSection = ({
   visibleCount = 3,
   autoPlayInterval = 4500,
 }) => {
+  const sectionRef = useRef(null);
   const [startIndex, setStartIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isDark, setIsDark] = useState(() =>
@@ -98,6 +103,59 @@ const KeyFeaturesSection = ({
 
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-kf-header]', {
+        y: 26,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-kf-controls]', {
+        y: 20,
+        opacity: 0,
+        duration: 0.68,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-kf-controls]',
+          start: 'top 90%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '[data-kf-card]',
+        { y: 26, scale: 0.97, opacity: 0 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.62,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [startIndex]);
 
   const handleNext = () => {
     if (totalItems <= 1) return;
@@ -127,6 +185,7 @@ const KeyFeaturesSection = ({
 
   return (
     <section
+      ref={sectionRef}
       id="features"
       data-theme={isDark ? 'dark' : 'light'}
       onMouseEnter={() => setIsPaused(true)}
@@ -144,18 +203,29 @@ const KeyFeaturesSection = ({
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <SparkleTopMark />
+          <div data-kf-header>
+            <SparkleTopMark />
+          </div>
 
-          <div className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300">
+          <div
+            data-kf-header
+            className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300"
+          >
             Key Features
           </div>
 
-          <h2 className="geist-mono text-2xl sm:text-3xl md:text-[32px] font-medium tracking-tight text-zinc-900 dark:text-white leading-snug mb-3 transition-colors duration-300">
+          <h2
+            data-kf-header
+            className="geist-mono text-2xl sm:text-3xl md:text-[32px] font-medium tracking-tight text-zinc-900 dark:text-white leading-snug mb-3 transition-colors duration-300"
+          >
             Key Features of{' '}
             <span className="text-[#F88841]">Our SMM Panel</span>
           </h2>
 
-          <p className="geist text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300/85 max-w-xl transition-colors duration-300">
+          <p
+            data-kf-header
+            className="geist text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300/85 max-w-xl transition-colors duration-300"
+          >
             From API integration to drip-feed control, every feature in our SMM
             panel is built to give resellers, creators, and agencies full control
             over how their orders run.
@@ -166,6 +236,7 @@ const KeyFeaturesSection = ({
           {displayedCards.map((card) => (
             <article
               key={`${card.id}-${startIndex}`}
+              data-kf-card
               className="group relative flex flex-col items-start text-left rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#1a1817]/95 border border-orange-500/35 dark:border-[#c87d4b]/45 hover:border-orange-500 dark:hover:border-[#F88841] shadow-[0_14px_34px_rgba(0,0,0,0.06)] dark:shadow-[0_18px_45px_rgba(0,0,0,0.7)] transition-all duration-300"
             >
               <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-xl p-1.5 mb-5 flex items-center justify-center bg-zinc-100 dark:bg-[#231f1d] border border-orange-500/30 dark:border-[#c87d4b]/40 overflow-hidden shrink-0">
@@ -187,7 +258,10 @@ const KeyFeaturesSection = ({
           ))}
         </div>
 
-        <div className="mt-8 sm:mt-10 flex items-center justify-center gap-3.5 select-none">
+        <div
+          data-kf-controls
+          className="mt-8 sm:mt-10 flex items-center justify-center gap-3.5 select-none"
+        >
           <button
             type="button"
             onClick={handlePrev}

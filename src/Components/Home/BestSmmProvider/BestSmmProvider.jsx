@@ -1,4 +1,8 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const countryData = [
   {
@@ -64,17 +68,66 @@ const UKFlag = () => (
 );
 
 export default function BestSmmProviderSection() {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-country-header]', {
+        y: 26,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-country-card]', {
+        y: 30,
+        scale: 0.97,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-country-timeline]',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-country-summary]', {
+        y: 22,
+        opacity: 0,
+        duration: 0.72,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-country-summary]',
+          start: 'top 88%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       className="relative w-full py-20 px-4 sm:px-6 lg:px-8 overflow-hidden transition-colors duration-500 geist bg-[#FAF7F5] dark:bg-[#0D0B0A]"
     >
-     
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-100 dark:opacity-0 transition-opacity duration-500 pointer-events-none"
         style={{ backgroundImage: "url('/best-ssm-bg.png')" }}
       />
 
-      
       <div
         className="absolute inset-0 opacity-0 dark:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
@@ -84,10 +137,11 @@ export default function BestSmmProviderSection() {
       />
 
       <div className="relative z-10 max-w-6xl mx-auto">
-        
         <div className="flex flex-col items-center text-center mb-16 md:mb-24">
-          
-          <div className="flex items-center gap-2 mb-3 text-neutral-800 dark:text-white">
+          <div
+            data-country-header
+            className="flex items-center gap-2 mb-3 text-neutral-800 dark:text-white"
+          >
             <span className="text-[8px] opacity-70">✦</span>
             <span className="text-[11px] opacity-90">✦</span>
             <span className="text-[17px] leading-none">✦</span>
@@ -95,29 +149,33 @@ export default function BestSmmProviderSection() {
             <span className="text-[8px] opacity-70">✦</span>
           </div>
 
-          
-          <div className="px-4 py-1.5 rounded-md border border-[#E57C35]/40 bg-[#E57C35]/10 dark:bg-[#1E1510]/90 mb-4">
+          <div
+            data-country-header
+            className="px-4 py-1.5 rounded-md border border-[#E57C35]/40 bg-[#E57C35]/10 dark:bg-[#1E1510]/90 mb-4"
+          >
             <span className="geist text-xs sm:text-[13px] font-medium tracking-wide text-[#D96B27] dark:text-[#F37B35]">
               SMM Panel Provider
             </span>
           </div>
 
-         
-          <h2 className="geist-mono text-2xl sm:text-4xl md:text-[40px] font-bold tracking-tight text-neutral-900 dark:text-white leading-tight">
+          <h2
+            data-country-header
+            className="geist-mono text-2xl sm:text-4xl md:text-[40px] font-bold tracking-tight text-neutral-900 dark:text-white leading-tight"
+          >
             Best SMM Panel Provider{' '}
             <span className="text-[#E86F2C] dark:text-[#F5793B]">By Countries</span>
           </h2>
 
-          
-          <p className="geist mt-3.5 max-w-xl text-xs sm:text-sm text-neutral-600 dark:text-[#B3B0AD] leading-relaxed">
+          <p
+            data-country-header
+            className="geist mt-3.5 max-w-xl text-xs sm:text-sm text-neutral-600 dark:text-[#B3B0AD] leading-relaxed"
+          >
             The best SMM panel provider by country varies based on specific needs and preferences,
             <br className="hidden sm:block" /> but several stand out in key regions
           </p>
         </div>
 
-        
-        <div className="relative">
-          
+        <div data-country-timeline className="relative">
           <div
             className="hidden md:block absolute left-1/2 top-16 bottom-16 w-[2px] -translate-x-1/2"
             style={{
@@ -126,7 +184,6 @@ export default function BestSmmProviderSection() {
             }}
           />
 
-          
           <div
             className="md:hidden absolute left-4 top-8 bottom-8 w-[2px]"
             style={{
@@ -142,23 +199,20 @@ export default function BestSmmProviderSection() {
               return (
                 <div
                   key={item.id}
+                  data-country-card
                   className={`relative flex flex-col md:flex-row items-center ${
                     isLeft ? 'md:justify-start' : 'md:justify-end'
                   } ${index !== 0 ? 'md:-mt-8' : ''}`}
                 >
-                  
                   <div className="md:hidden absolute left-4 top-8 w-3.5 h-3.5 rounded-full bg-[#F5793B] -translate-x-1/2 ring-4 ring-[#F5793B]/20 z-20" />
 
-                  
                   <div
                     className={`hidden md:flex items-center absolute left-1/2 -translate-x-1/2 z-20 ${
                       isLeft ? 'flex-row-reverse' : 'flex-row'
                     }`}
                   >
-                   
                     <div className="w-3.5 h-3.5 rounded-full bg-[#F5793B] shadow-[0_0_12px_rgba(245,121,59,0.85)]" />
 
-                    
                     <div
                       className={`flex items-center ${
                         isLeft ? 'mr-0.5 flex-row-reverse' : 'ml-0.5 flex-row'
@@ -175,13 +229,11 @@ export default function BestSmmProviderSection() {
                     </div>
                   </div>
 
-                  
                   <div
                     className={`relative w-full pl-10 md:pl-0 md:w-[calc(50%-62px)] ${
                       isLeft ? 'md:pr-4' : 'md:pl-4'
                     }`}
                   >
-                    
                     <div
                       className={`hidden md:block absolute -top-3 -bottom-3 w-[140px] pointer-events-none ${
                         isLeft
@@ -198,7 +250,6 @@ export default function BestSmmProviderSection() {
                       }}
                     />
 
-                   
                     <div
                       className={`relative z-10 p-6 sm:p-8 backdrop-blur-md transition-all duration-300
                         bg-white/80 dark:bg-[#141211]/95
@@ -224,7 +275,7 @@ export default function BestSmmProviderSection() {
           </div>
         </div>
 
-        <div className="mt-16 md:mt-24 flex justify-center">
+        <div data-country-summary className="mt-16 md:mt-24 flex justify-center">
           <div className="w-full max-w-3xl rounded-xl px-6 py-7 sm:px-8 sm:py-8 text-center backdrop-blur-md transition-colors duration-300 bg-white/80 dark:bg-[#171311]/90 border border-[#E59A54]/30 dark:border-white/[0.06] shadow-sm">
             <p className="geist text-xs sm:text-[13.5px] leading-relaxed text-neutral-700 dark:text-[#D5D2CF] mb-6">
               These providers excel in their respective countries by offering tailored solutions,
@@ -235,7 +286,6 @@ export default function BestSmmProviderSection() {
               </span>
             </p>
 
-           
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <USAFlag />
               <IndiaFlag />

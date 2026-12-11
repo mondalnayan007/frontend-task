@@ -1,6 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Lock, ArrowUpRight } from 'lucide-react';
 import cardBgPattern from '../../../assets/Abstract Design.svg';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const STEPS = [
   {
@@ -216,6 +220,7 @@ const HowItWorksSection = ({
   onGetStartedClick,
   getStartedHref = '#signup',
 }) => {
+  const sectionRef = useRef(null);
   const [isDark, setIsDark] = useState(() =>
     typeof document !== 'undefined'
       ? document.documentElement.classList.contains('dark')
@@ -240,8 +245,57 @@ const HowItWorksSection = ({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-hiw-header]', {
+        y: 26,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-hiw-step]', {
+        y: 32,
+        scale: 0.97,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-hiw-grid]',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-hiw-cta]', {
+        y: 20,
+        opacity: 0,
+        duration: 0.68,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-hiw-cta]',
+          start: 'top 90%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="how-it-works"
       data-theme={isDark ? 'dark' : 'light'}
       className="relative  bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16 overflow-hidden transition-colors duration-300"
@@ -250,13 +304,21 @@ const HowItWorksSection = ({
 
       <div className="relative z-10 ">
         <div className="flex flex-col items-center text-center  mb-10 sm:mb-14">
-          <SparkleCluster />
+          <div data-hiw-header>
+            <SparkleCluster />
+          </div>
 
-          <div className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300">
+          <div
+            data-hiw-header
+            className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300"
+          >
             How does SMM Panel Work?
           </div>
 
-          <h2 className="geist-mono text-2xl sm:text-3xl md:text-[32px] font-medium tracking-tight text-zinc-900 dark:text-white leading-snug transition-colors duration-300">
+          <h2
+            data-hiw-header
+            className="geist-mono text-2xl sm:text-3xl md:text-[32px] font-medium tracking-tight text-zinc-900 dark:text-white leading-snug transition-colors duration-300"
+          >
             Want To Start Placing Orders On Our Panel?
             <span className="block text-[#F88841] mt-1">
               Follow These Easy Steps.
@@ -264,9 +326,12 @@ const HowItWorksSection = ({
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+        <div
+          data-hiw-grid
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7"
+        >
           {steps.map((step) => (
-            <div key={step.id} className="relative pl-3">
+            <div key={step.id} data-hiw-step className="relative pl-3">
               <span
                 aria-hidden="true"
                 className="geist-mono absolute left-0 top-6 z-20 w-7 h-7 rounded-md flex items-center justify-center text-xs font-semibold text-white bg-gradient-to-b from-[#ff8838] to-[#df5306] border border-[#ffd8be]/75 shadow-[0_4px_14px_rgba(245,102,20,0.45)] select-none"
@@ -321,7 +386,7 @@ const HowItWorksSection = ({
           ))}
         </div>
 
-        <div className="mt-10 sm:mt-12 flex justify-center">
+        <div data-hiw-cta className="mt-10 sm:mt-12 flex justify-center">
           <GlowActionButton
             icon="arrow"
             href={getStartedHref}
