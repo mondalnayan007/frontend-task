@@ -3,6 +3,7 @@ import AffiliateSection from "./Components/Home/AffiliateSection/AffiliateSectio
 import BestSmmProvider from "./Components/Home/BestSmmProvider/BestSmmProvider";
 import BlogSection from "./Components/Home/BlogSection/BlogSection";
 import FaqSection from "./Components/Home/FaqSection/FaqSection";
+import FooterSection from "./Components/Home/FooterSection/FooterSection";
 import GrowthStatsSection from "./Components/Home/GrowSection/GrowthStatsSection";
 import HeroSection from "./Components/Home/Hero/HeroSection";
 import HowItWorksSection from "./Components/Home/HowItWorksSection/HowItWorksSection";
@@ -39,6 +40,7 @@ function App() {
      <FaqSection></FaqSection>
      <BlogSection></BlogSection>
      <PaymentGatewaysSection></PaymentGatewaysSection>
+     <FooterSection></FooterSection>
       
     </div>
   );

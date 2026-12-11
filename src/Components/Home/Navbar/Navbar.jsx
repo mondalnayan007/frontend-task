@@ -159,6 +159,20 @@ const Navbar = () => {
     { name: 'Blog', href: '#blog' },
   ];
 
+  const handleGoHome = (e) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    const homeEl = document.querySelector('#home');
+    if (homeEl) {
+      homeEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    if (window.location.hash !== '#home') {
+      window.history.pushState(null, '', '#home');
+    }
+  };
+
   return (
     <>
       <nav
@@ -171,9 +185,10 @@ const Navbar = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle Menu"
-              className="lg:hidden relative w-9 h-9 flex flex-col justify-center items-center gap-1.5 rounded-lg focus:outline-none"
+              className="lg:hidden relative w-9 h-9 flex flex-col justify-center items-center gap-1.5 rounded-lg focus:outline-none cursor-pointer"
             >
               <span
                 className={`block w-6 h-0.5 rounded-full transition-all duration-300 ease-in-out ${
@@ -194,21 +209,22 @@ const Navbar = () => {
 
             <a
               href="#home"
-              className="inter text-xl sm:text-2xl font-bold tracking-tight select-none"
+              onClick={handleGoHome}
+              className="inter text-xl sm:text-2xl font-bold tracking-tight select-none text-zinc-900 dark:text-white hover:text-[#e05204] dark:hover:text-[#F88841] transition-colors duration-200 cursor-pointer"
             >
               Inforisen
             </a>
           </div>
 
-          <ul className="geist hidden lg:flex items-center gap-8 text-[14px] font-normal">
+          <ul className="geist hidden lg:flex items-center gap-8 text-[14px] font-bold">
             {navLinks.map((link) => (
               <li key={link.name}>
                 <a
                   href={link.href}
-                  className={`transition-colors duration-200 ${
+                  className={`transition-colors duration-200 font-bold ${
                     isDark
-                      ? 'text-zinc-300 hover:text-white'
-                      : 'text-zinc-600 hover:text-zinc-950'
+                      ? 'text-zinc-200 hover:text-[#F88841]'
+                      : 'text-zinc-800 hover:text-[#e05204]'
                   }`}
                 >
                   {link.name}
@@ -220,13 +236,13 @@ const Navbar = () => {
           <div className="flex items-center gap-4 sm:gap-6">
             <a
               href="#signup"
-              className={`geist flex items-center gap-2 text-sm font-medium transition-colors ${
+              className={`geist flex items-center gap-2 text-sm font-bold transition-colors duration-200 ${
                 isDark
-                  ? 'text-zinc-200 hover:text-white'
-                  : 'text-zinc-700 hover:text-zinc-950'
+                  ? 'text-zinc-200 hover:text-[#F88841]'
+                  : 'text-zinc-800 hover:text-[#e05204]'
               }`}
             >
-              <Lock className="w-4 h-4 stroke-[2]" />
+              <Lock className="w-4 h-4 stroke-[2.2]" />
               <span>Sign Up</span>
             </a>
 
@@ -256,14 +272,21 @@ const Navbar = () => {
       >
         <div>
           <div className="flex items-center justify-between pb-6 border-b border-current/10">
-            <span className="inter text-xl font-bold tracking-tight">Inforisen</span>
+            <a
+              href="#home"
+              onClick={handleGoHome}
+              className="inter text-xl font-bold tracking-tight text-zinc-900 dark:text-white hover:text-[#e05204] dark:hover:text-[#F88841] transition-colors duration-200"
+            >
+              Inforisen
+            </a>
             <button
+              type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close Drawer"
-              className={`p-2 rounded-lg transition-colors ${
+              className={`p-2 rounded-lg transition-colors cursor-pointer ${
                 isDark
-                  ? 'hover:bg-white/10 text-zinc-300 hover:text-white'
-                  : 'hover:bg-zinc-100 text-zinc-600 hover:text-zinc-900'
+                  ? 'hover:bg-white/10 text-zinc-300 hover:text-[#F88841]'
+                  : 'hover:bg-zinc-100 text-zinc-600 hover:text-[#e05204]'
               }`}
             >
               <X className="w-5 h-5" />
@@ -284,10 +307,10 @@ const Navbar = () => {
                 <a
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`block px-3 py-2.5 rounded-lg text-base font-medium transition-colors ${
+                  className={`block px-3 py-2.5 rounded-lg text-base font-bold transition-colors duration-200 ${
                     isDark
-                      ? 'text-zinc-300 hover:bg-white/10 hover:text-white'
-                      : 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950'
+                      ? 'text-zinc-200 hover:bg-white/10 hover:text-[#F88841]'
+                      : 'text-zinc-800 hover:bg-zinc-100 hover:text-[#e05204]'
                   }`}
                 >
                   {link.name}
@@ -301,10 +324,10 @@ const Navbar = () => {
           <a
             href="#signup"
             onClick={() => setMenuOpen(false)}
-            className={`geist w-full py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 text-sm font-medium transition-colors ${
+            className={`geist w-full py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 text-sm font-bold transition-colors duration-200 ${
               isDark
-                ? 'bg-white text-black hover:bg-zinc-200'
-                : 'bg-zinc-900 text-white hover:bg-zinc-800'
+                ? 'bg-white text-black hover:bg-[#F88841] hover:text-white'
+                : 'bg-zinc-900 text-white hover:bg-[#e05204]'
             }`}
           >
             <Lock className="w-4 h-4" />
