@@ -148,7 +148,7 @@ const AdvantagesSection = ({
     <section
       id="advantages"
       data-theme={isDark ? 'dark' : 'light'}
-      className="relative w-full bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white py-16 sm:py-20 lg:py-24 overflow-hidden transition-colors duration-300"
+      className="relative  bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16 overflow-hidden transition-colors duration-300"
     >
       <img
         src={advBgImg}
@@ -163,7 +163,7 @@ const AdvantagesSection = ({
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
           <SparkleBadge />
 
           <div className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#e05204] dark:text-[#F88841] bg-orange-500/10 border border-orange-500/30 mb-4 transition-colors duration-300">

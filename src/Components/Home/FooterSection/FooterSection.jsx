@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import inforisenBrandImg from '../../../assets/Inforisen.png';
 
-// Replace these demo imports with your actual social icon files from ../../../assets/social/
+
 import facebookSocialImg from '../../../assets/facebook.png';
 import instagramSocialImg from '../../../assets/instagram.png';
 import linkedinSocialImg from '../../../assets/linkedin.png';

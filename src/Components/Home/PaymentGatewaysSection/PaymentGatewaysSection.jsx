@@ -3,8 +3,6 @@ import paymentBgImg from '../../../assets/payments/bg.png';
 import paymentTileBgImg from '../../../assets/payments/bg.png';
 import payStationLogo from '../../../assets/payments/pay.png';
 import epsLogo from '../../../assets/payments/eps.png';
-
-// Demo asset imports — replace with your actual payment method image paths from ../../../assets/
 import visaImg from '../../../assets/payments/visa.png';
 import mastercardImg from '../../../assets/payments/mastercard.png';
 import amexImg from '../../../assets/payments/amex.png';
@@ -21,7 +19,7 @@ import mtbImg from '../../../assets/payments/mtb.png';
 import citytouchImg from '../../../assets/payments/citytouch.png';
 import dmoneyImg from '../../../assets/payments/dmoney.png';
 import mcashImg from '../../../assets/payments/mcash.png';
-// import bankTransferImg from '../../../assets/payments/bank-transfer.png';
+import bankTransferImg from '../../../assets/payments/dbbl.png';
 import meghnaPayImg from '../../../assets/payments/meghna-pay.png';
 
 const PAY_STATION_METHODS = [
@@ -47,7 +45,7 @@ const EPS_METHODS = [
   { id: 'eps-visa', name: 'VISA', image: visaImg },
   { id: 'eps-mastercard', name: 'Mastercard', image: mastercardImg },
   { id: 'eps-amex', name: 'American Express', image: amexImg },
-  // { id: 'eps-bank', name: 'Bank Transfer', image: bankTransferImg },
+  { id: 'eps-dbbl', name: 'Dutch Bangla Bank', image: bankTransferImg },
   { id: 'eps-unionpay', name: 'UnionPay', image: unionpayImg },
   { id: 'eps-rocket', name: 'Rocket', image: rocketImg },
   { id: 'eps-ok', name: 'OK Wallet', image: okImg },

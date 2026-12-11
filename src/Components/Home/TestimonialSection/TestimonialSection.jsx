@@ -177,7 +177,7 @@ const TestimonialSection = ({
   const viewportRef = useRef(null);
   const count = testimonials.length;
 
-  // Infinite track: 3x copies so sliding from right to left never hits a hard edge
+ 
   const extendedItems = [
     ...testimonials,
     ...testimonials,
@@ -273,7 +273,7 @@ const TestimonialSection = ({
       : 410;
   const step = cardWidth + gap;
 
-  // Center 1 card on mobile, center 2 cards on tablet/desktop
+  
   const centerGroupWidth = isMobile ? cardWidth : cardWidth * 2 + gap;
   const startOffset = (viewportWidth - centerGroupWidth) / 2;
   const translateX = startOffset - trackIndex * step;
@@ -334,7 +334,7 @@ const TestimonialSection = ({
         </div>
       </div>
 
-      {/* Physical Right-to-Left Sliding Viewport */}
+     
       <div ref={viewportRef} className="relative z-10 w-full overflow-hidden py-2">
         <div
           onTransitionEnd={handleTransitionEnd}
@@ -379,7 +379,7 @@ const TestimonialSection = ({
         </div>
       </div>
 
-      {/* Bottom Progress Indicator */}
+     
       <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-10 mt-10 sm:mt-12">
         <div
           onClick={handleTrackBarClick}

@@ -182,7 +182,7 @@ const Navbar = () => {
             : 'bg-white text-zinc-900 border-zinc-200'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-20 flex items-center justify-between">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               type="button"

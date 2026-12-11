@@ -5,7 +5,7 @@ import Button from '../../Shared/Button';
 
 const HeroSection = ({ onSignInClick, onCreateAccountClick }) => {
   return (
-    <section className="relative w-full bg-zinc-50 dark:bg-[#060606] text-zinc-900 dark:text-white overflow-hidden flex items-center transition-colors duration-300">
+    <section className="relative w-full max-w-7xl mx-auto bg-zinc-50 dark:bg-[#060606] text-zinc-900 dark:text-white overflow-hidden flex items-center transition-colors duration-300">
       <img
         src={bgImg}
         alt="Global network background"

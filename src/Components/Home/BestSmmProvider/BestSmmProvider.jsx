@@ -31,35 +31,50 @@ const countryData = [
   },
 ];
 
-
 const USAFlag = () => (
-  <img className='h-[40%] w-[20%]' src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="" />
+  <img
+    className="h-[40%] w-[20%]"
+    src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg"
+    alt="USA Flag"
+  />
 );
 
 const IndiaFlag = () => (
-   <img className='h-[40%] w-[20%]' src="https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/250px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt="" />
+  <img
+    className="h-[40%] w-[20%]"
+    src="https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/250px-Flag_of_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+    alt="India Flag"
+  />
 );
 
 const BangladeshFlag = () => (
-   <img className='h-[40%] w-[20%]' src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Flag_of_Bangladesh.svg/250px-Flag_of_Bangladesh.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt="" />
+  <img
+    className="h-[40%] w-[20%]"
+    src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Flag_of_Bangladesh.svg/250px-Flag_of_Bangladesh.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+    alt="Bangladesh Flag"
+  />
 );
 
 const UKFlag = () => (
-  <img className='h-[40%] w-[20%]' src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZfg88yf-7dtde-fvssPPmyfu0_a_YvlhCXXyR2OOuuaVwPEftms_SATYH3Bg&s=10" alt="" />
+  <img
+    className="h-[40%] w-[20%]"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZfg88yf-7dtde-fvssPPmyfu0_a_YvlhCXXyR2OOuuaVwPEftms_SATYH3Bg&s=10"
+    alt="UK Flag"
+  />
 );
 
 export default function BestSmmProviderSection() {
   return (
     <section
-      className="relative w-full py-20 px-4 sm:px-6 lg:px-8 overflow-hidden transition-colors duration-500 font-['Plus_Jakarta_Sans',sans-serif] bg-[#FAF7F5] dark:bg-[#0D0B0A]"
+      className="relative w-full py-20 px-4 sm:px-6 lg:px-8 overflow-hidden transition-colors duration-500 geist bg-[#FAF7F5] dark:bg-[#0D0B0A]"
     >
-      {/* Light Mode Background Image (best-ssm-bg.png) */}
+     
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-100 dark:opacity-0 transition-opacity duration-500 pointer-events-none"
         style={{ backgroundImage: "url('/best-ssm-bg.png')" }}
       />
 
-      {/* Dark Mode Exact Ambient Radial Glows matching reference image */}
+      
       <div
         className="absolute inset-0 opacity-0 dark:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
@@ -69,9 +84,9 @@ export default function BestSmmProviderSection() {
       />
 
       <div className="relative z-10 max-w-6xl mx-auto">
-        {/* Top Header Section */}
+        
         <div className="flex flex-col items-center text-center mb-16 md:mb-24">
-          {/* 4-Star Decorative Sparkle Row */}
+          
           <div className="flex items-center gap-2 mb-3 text-neutral-800 dark:text-white">
             <span className="text-[8px] opacity-70">✦</span>
             <span className="text-[11px] opacity-90">✦</span>
@@ -80,29 +95,29 @@ export default function BestSmmProviderSection() {
             <span className="text-[8px] opacity-70">✦</span>
           </div>
 
-          {/* Pill Badge */}
+          
           <div className="px-4 py-1.5 rounded-md border border-[#E57C35]/40 bg-[#E57C35]/10 dark:bg-[#1E1510]/90 mb-4">
-            <span className="text-xs sm:text-[13px] font-medium tracking-wide text-[#D96B27] dark:text-[#F37B35]">
+            <span className="geist text-xs sm:text-[13px] font-medium tracking-wide text-[#D96B27] dark:text-[#F37B35]">
               SMM Panel Provider
             </span>
           </div>
 
-          {/* Main Heading */}
-          <h2 className="text-2xl sm:text-4xl md:text-[40px] font-bold tracking-tight text-neutral-900 dark:text-white leading-tight">
+         
+          <h2 className="geist-mono text-2xl sm:text-4xl md:text-[40px] font-bold tracking-tight text-neutral-900 dark:text-white leading-tight">
             Best SMM Panel Provider{' '}
             <span className="text-[#E86F2C] dark:text-[#F5793B]">By Countries</span>
           </h2>
 
-          {/* Subtitle */}
-          <p className="mt-3.5 max-w-xl text-xs sm:text-sm text-neutral-600 dark:text-[#B3B0AD] leading-relaxed">
+          
+          <p className="geist mt-3.5 max-w-xl text-xs sm:text-sm text-neutral-600 dark:text-[#B3B0AD] leading-relaxed">
             The best SMM panel provider by country varies based on specific needs and preferences,
             <br className="hidden sm:block" /> but several stand out in key regions
           </p>
         </div>
 
-        {/* Center Timeline & Cards Container */}
+        
         <div className="relative">
-          {/* Vertical Spine Line (Desktop Center / Mobile Left) */}
+          
           <div
             className="hidden md:block absolute left-1/2 top-16 bottom-16 w-[2px] -translate-x-1/2"
             style={{
@@ -111,7 +126,7 @@ export default function BestSmmProviderSection() {
             }}
           />
 
-          {/* Mobile Vertical Line */}
+          
           <div
             className="md:hidden absolute left-4 top-8 bottom-8 w-[2px]"
             style={{
@@ -131,19 +146,19 @@ export default function BestSmmProviderSection() {
                     isLeft ? 'md:justify-start' : 'md:justify-end'
                   } ${index !== 0 ? 'md:-mt-8' : ''}`}
                 >
-                  {/* Mobile Timeline Dot */}
+                  
                   <div className="md:hidden absolute left-4 top-8 w-3.5 h-3.5 rounded-full bg-[#F5793B] -translate-x-1/2 ring-4 ring-[#F5793B]/20 z-20" />
 
-                  {/* Desktop Center Node + Dotted Arrow Connector */}
+                  
                   <div
                     className={`hidden md:flex items-center absolute left-1/2 -translate-x-1/2 z-20 ${
                       isLeft ? 'flex-row-reverse' : 'flex-row'
                     }`}
                   >
-                    {/* Orange Circle Node */}
+                   
                     <div className="w-3.5 h-3.5 rounded-full bg-[#F5793B] shadow-[0_0_12px_rgba(245,121,59,0.85)]" />
 
-                    {/* Dotted Connector Line + Tiny Triangle Arrow */}
+                    
                     <div
                       className={`flex items-center ${
                         isLeft ? 'mr-0.5 flex-row-reverse' : 'ml-0.5 flex-row'
@@ -160,13 +175,13 @@ export default function BestSmmProviderSection() {
                     </div>
                   </div>
 
-                  {/* Card + Outer L-Bracket Frame Wrapper */}
+                  
                   <div
                     className={`relative w-full pl-10 md:pl-0 md:w-[calc(50%-62px)] ${
                       isLeft ? 'md:pr-4' : 'md:pl-4'
                     }`}
                   >
-                    {/* Outer Fading Gradient C-Bracket Frame (Exact match to reference) */}
+                    
                     <div
                       className={`hidden md:block absolute -top-3 -bottom-3 w-[140px] pointer-events-none ${
                         isLeft
@@ -183,7 +198,7 @@ export default function BestSmmProviderSection() {
                       }}
                     />
 
-                    {/* Main Country Card */}
+                   
                     <div
                       className={`relative z-10 p-6 sm:p-8 backdrop-blur-md transition-all duration-300
                         bg-white/80 dark:bg-[#141211]/95
@@ -195,10 +210,10 @@ export default function BestSmmProviderSection() {
                             : 'rounded-xl md:rounded-l-xl md:rounded-r-none'
                         }`}
                     >
-                      <h3 className="text-base sm:text-lg font-semibold text-[#E26A28] dark:text-[#F5793B] mb-2.5">
+                      <h3 className="geist-mono text-base sm:text-lg font-semibold text-[#E26A28] dark:text-[#F5793B] mb-2.5">
                         {item.title}
                       </h3>
-                      <p className="text-xs sm:text-[13px] leading-[1.65] text-neutral-700 dark:text-[#C9C6C3]">
+                      <p className="geist text-xs sm:text-[13px] leading-[1.65] text-neutral-700 dark:text-[#C9C6C3]">
                         {item.description}
                       </p>
                     </div>
@@ -209,10 +224,9 @@ export default function BestSmmProviderSection() {
           </div>
         </div>
 
-     
         <div className="mt-16 md:mt-24 flex justify-center">
           <div className="w-full max-w-3xl rounded-xl px-6 py-7 sm:px-8 sm:py-8 text-center backdrop-blur-md transition-colors duration-300 bg-white/80 dark:bg-[#171311]/90 border border-[#E59A54]/30 dark:border-white/[0.06] shadow-sm">
-            <p className="text-xs sm:text-[13.5px] leading-relaxed text-neutral-700 dark:text-[#D5D2CF] mb-6">
+            <p className="geist text-xs sm:text-[13.5px] leading-relaxed text-neutral-700 dark:text-[#D5D2CF] mb-6">
               These providers excel in their respective countries by offering tailored solutions,
               understanding local dynamics, and delivering results that meet the unique needs of
               businesses and individuals in the{' '}
@@ -221,7 +235,7 @@ export default function BestSmmProviderSection() {
               </span>
             </p>
 
-            {/* Flags Row */}
+           
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <USAFlag />
               <IndiaFlag />

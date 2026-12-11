@@ -83,7 +83,7 @@ const WhyChooseUsSection = ({
     <section
       id="why-choose-us"
       data-theme={isDark ? 'dark' : 'light'}
-      className="relative w-full bg-zinc-100 dark:bg-[#090706] text-zinc-900 dark:text-white py-16 sm:py-20 lg:py-10 overflow-hidden transition-colors duration-300"
+      className="relative  bg-zinc-100 dark:bg-[#090706] text-zinc-900 dark:text-white w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16 overflow-hidden transition-colors duration-300"
     >
       <img
         src={chooseUsBgImg}

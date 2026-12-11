@@ -69,10 +69,10 @@ const AffiliateSection = () => {
   return (
     <section
       className="
-        relative w-full overflow-hidden
+        relative  overflow-hidden
         bg-[#fafafa] dark:bg-[#030202]
         text-zinc-900 dark:text-white
-        py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-14
+        w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-12
         transition-colors duration-300
       "
     >

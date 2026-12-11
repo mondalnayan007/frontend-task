@@ -8,7 +8,7 @@ import {
   Ticket,
 } from 'lucide-react';
 
-// 4-point Sparkle Star SVG
+
 const Sparkle = ({ className = '' }) => (
   <svg
     viewBox="0 0 24 24"
@@ -19,7 +19,7 @@ const Sparkle = ({ className = '' }) => (
   </svg>
 );
 
-// Exact Glowing Orange Button synced with Theme Toggler
+
 const GlowButton = ({ label, onClick, href, className = '' }) => {
   const noisePattern = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E")`;
 
@@ -70,10 +70,9 @@ const GlowButton = ({ label, onClick, href, className = '' }) => {
   );
 };
 
-// Stat Card with exact 45-degree diagonal split gradient matching the image
+
 const StatCard = ({ icon, title, value, splitDirection = 'bottom-right' }) => {
-  // Exact diagonal split: top half stays clean dark charcoal (#1e1b19),
-  // diagonal seam cuts sharply into warm copper-orange glow toward the bottom corner
+ 
   const darkModeGradient =
     splitDirection === 'bottom-right'
       ? 'linear-gradient(142deg, rgba(30, 27, 25, 0.96) 0%, rgba(30, 27, 25, 0.96) 51%, rgba(92, 46, 18, 0.92) 68%, rgba(142, 68, 22, 0.95) 100%)'
@@ -95,37 +94,37 @@ const StatCard = ({ icon, title, value, splitDirection = 'bottom-right' }) => {
         transition-all duration-300 hover:-translate-y-1
       "
     >
-      {/* Light Mode Diagonal Split Background */}
+     
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 dark:hidden"
         style={{ background: lightModeGradient }}
       />
 
-      {/* Dark Mode Exact Diagonal Split Background */}
+     
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 hidden dark:block"
         style={{ background: darkModeGradient }}
       />
 
-      {/* Subtle inner rim border for crisp glass finish */}
+      
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-[12px] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
       />
 
-      {/* Icon */}
+    
       <div className="relative z-10 mb-3.5 text-[#f26413] dark:text-[#ff731c]">
         {icon}
       </div>
 
-      {/* Title */}
+      
       <p className="relative z-10 font-['Geist',sans-serif] text-[11.5px] sm:text-[12px] font-normal text-zinc-600 dark:text-[#c4bfbc] tracking-wide mb-1">
         {title}
       </p>
 
-      {/* Value */}
+   
       <h3 className="relative z-10 font-['Geist',sans-serif] text-[23px] sm:text-[26px] font-semibold text-[#ea580c] dark:text-[#ff7824] tracking-tight">
         {value}
       </h3>
@@ -137,20 +136,20 @@ const GrowthStatsSection = () => {
   return (
     <section
       className="
-        relative w-full min-h-screen overflow-hidden
+        relative w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16 overflow-hidden
         bg-[#fafafa] dark:bg-[#020202]
         text-zinc-900 dark:text-white
-        py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-12
+        
         flex flex-col justify-center
         transition-colors duration-300
       "
     >
-      {/* ==================== EXACT BACKGROUND CROSS-RIBBON GRADIENT ==================== */}
+     
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        {/* Left-to-Bottom-Right Diagonal Copper Ribbon */}
+    
         <div
           className="
             absolute top-[46%] -left-[15%]
@@ -165,7 +164,7 @@ const GrowthStatsSection = () => {
           }}
         />
 
-        {/* Right-to-Bottom-Left Diagonal Copper Ribbon */}
+        
         <div
           className="
             absolute top-[46%] -right-[15%]
@@ -180,18 +179,18 @@ const GrowthStatsSection = () => {
           }}
         />
 
-        {/* Top Pure Black Mask (keeps hero top area completely clean & pitch black) */}
+        
         <div
           className="hidden dark:block absolute inset-x-0 top-0 h-[38%] bg-gradient-to-b from-[#020202] via-[#020202]/90 to-transparent"
         />
 
-        {/* Bottom Pure Black Mask (fades cleanly to pitch black below the CTA button) */}
+        
         <div
           className="hidden dark:block absolute inset-x-0 bottom-0 h-[24%] bg-gradient-to-t from-[#020202] via-[#020202]/85 to-transparent"
         />
       </div>
 
-      {/* ==================== BACKGROUND SPARKLE STARS ==================== */}
+      
       <Sparkle className="absolute top-[9%] left-[12%] sm:left-[13.5%] w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-80" />
       <Sparkle className="hidden sm:block absolute top-[2.5%] left-[52%] w-3.5 h-3.5 opacity-75" />
       <Sparkle className="hidden md:block absolute top-[17.5%] left-[39.5%] w-6 h-6 opacity-65" />
@@ -201,31 +200,31 @@ const GrowthStatsSection = () => {
       <Sparkle className="hidden sm:block absolute top-[24%] left-[58.5%] w-6 h-6 opacity-50" />
       <Sparkle className="absolute top-[11%] right-[8%] sm:right-[7%] w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-75" />
 
-      {/* ==================== MAIN CONTENT CONTAINER ==================== */}
-      <div className="relative z-10 max-w-[1060px] w-full mx-auto">
-        {/* TOP HERO HEADER */}
+    
+      <div className="relative z-10 ">
+        
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-start mb-14 sm:mb-20">
-          {/* Left Column */}
+        
           <div className="lg:col-span-7">
-            {/* Pill Badge */}
+            
             <div className="inline-flex items-center px-3.5 py-1 rounded-md bg-orange-500/10 dark:bg-[#26160c]/90 border border-orange-500/30 dark:border-[#ff7b29]/30 mb-4 sm:mb-5">
               <span className="font-['Geist',sans-serif] text-[11px] font-medium text-[#ea580c] dark:text-[#e87933] tracking-wide">
                 Global Leader in SMM
               </span>
             </div>
 
-            {/* Orange Main Heading */}
+           
             <h1 className="font-['Geist',sans-serif] text-[26px] sm:text-[32px] lg:text-[35px] font-semibold text-[#ea580c] dark:text-[#ff731c] tracking-tight leading-tight mb-3.5 sm:mb-4">
               #1 Global Growth Platform
             </h1>
 
-            {/* Monospace Subheading */}
+            
             <p className="font-['Geist_Mono',monospace] text-[20px] sm:text-[25px] lg:text-[27px] font-normal text-zinc-800 dark:text-[#f3f3f3] leading-[1.38] tracking-[-0.02em] max-w-[510px]">
               Join us today, and let&apos;s take your social media expertise to the next level!
             </p>
           </div>
 
-          {/* Right Column */}
+         
           <div className="lg:col-span-5 lg:pt-8 lg:pl-6 flex flex-col items-start">
             <p className="font-['Geist',sans-serif] text-[13.5px] sm:text-[14px] leading-[1.68] text-zinc-600 dark:text-[#c7c3c0] mb-6 max-w-[430px]">
               We started as a wholesale SMM panel built for resellers. We grew into a platform trusted by creators, agencies, and brands across 20+ countries, with one dashboard, fast delivery, and pricing that actually leaves room for profit.
@@ -235,8 +234,7 @@ const GrowthStatsSection = () => {
           </div>
         </div>
 
-        {/* STATS CARDS GRID */}
-        {/* Row 1: 4 Cards */}
+        
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-4 sm:mb-5">
           <StatCard
             icon={<Users className="w-7 h-7 stroke-[1.75]" />}
@@ -264,7 +262,7 @@ const GrowthStatsSection = () => {
           />
         </div>
 
-        {/* Row 2: 2 Centered Cards */}
+        
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-full sm:max-w-[520px] mx-auto mb-10 sm:mb-12">
           <StatCard
             icon={<PackageCheck className="w-7 h-7 stroke-[1.75]" />}
@@ -280,7 +278,7 @@ const GrowthStatsSection = () => {
           />
         </div>
 
-        {/* BOTTOM CTA BUTTON */}
+        
         <div className="flex justify-center">
           <GlowButton
             label="Starting Prices"

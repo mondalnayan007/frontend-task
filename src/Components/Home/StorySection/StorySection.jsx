@@ -73,7 +73,7 @@ const StorySection = ({
     <section
       id="about"
       data-theme={isDark ? 'dark' : 'light'}
-      className="relative w-full bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white py-16 sm:py-20 lg:py-28 overflow-hidden transition-colors duration-300"
+      className="relative  bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16 overflow-hidden transition-colors duration-300"
     >
       <img
         src={storyBg}

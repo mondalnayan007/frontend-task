@@ -268,15 +268,15 @@ const ServicesShowCase = ({
     <section
       id="services"
       data-theme={isDark ? 'dark' : 'light'}
-      className="relative w-full bg-zinc-50 dark:bg-[#060606] text-zinc-900 dark:text-white py-14 sm:py-20 lg:py-24 overflow-hidden transition-colors duration-300"
+      className="relative  bg-zinc-50 dark:bg-[#060606] text-zinc-900 dark:text-white w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 lg:py-16 overflow-hidden transition-colors duration-300"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none hidden dark:block absolute top-16 left-1/2 -translate-x-1/2 w-[560px] h-[220px] rounded-full bg-[#ff6a00]/12 blur-[120px]"
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+      <div className="relative z-10 ">
+        <div className="flex flex-col items-center text-center  mb-8 sm:mb-10">
           <SparkleBadgeMark />
 
           <div className="geist inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-[#F88841]   border border-[#F88841]  shadow-2xs mb-4 transition-colors duration-300">
